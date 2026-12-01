@@ -3,577 +3,258 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ankit Verma | EHS Manager</title>
+<title>Ankit Verma | EHS Lead Auditor | EHS Manager</title>
+<meta name="description" content="Ankit Verma - EHS Lead Auditor and EHS Manager. ISO 45001, BOCW Act, Factories Act, Labour Codes, payroll statutory compliance, project management, Power BI.">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-
-/* ── PRINT BAR (screen only) ── */
-.print-bar {
-  background: #071a33;
-  padding: 10px 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  position: sticky;
-  top: 0;
-  z-index: 200;
-  font-family: 'Inter', Arial, sans-serif;
+:root{--ink:#101820;--ink2:#1b2733;--or:#ff6a13;--am:#ffb000;--tint:#fff4ea;--line:#e6e9ed;--mut:#5b6470}
+.print-bar{background:#0a0f14;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;font-family:'Inter',Arial,sans-serif}
+.print-bar-hint{font-size:11px;color:rgba(255,255,255,.55)}
+.print-bar-hint strong{color:var(--am);font-weight:700}
+.print-btn{background:var(--or);color:#fff;border:none;padding:8px 18px;border-radius:5px;font-family:'Inter',Arial,sans-serif;font-size:12px;font-weight:700;cursor:pointer}
+body{margin:0;padding:0;background:#e9e6e1;font-family:'Inter',Arial,Helvetica,sans-serif;color:#1a1a1a}
+.screen-wrap{display:flex;flex-direction:column;align-items:center;padding:28px 16px 40px}
+.paper{width:794px;min-height:1123px;background:#fff;box-shadow:0 8px 44px rgba(16,24,32,.25);font-size:10.5pt;line-height:1.45;box-sizing:border-box;overflow:hidden}
+.hd{background:var(--ink);padding:32px 46px 22px;position:relative;overflow:hidden}
+.hd::before{content:'';position:absolute;right:-60px;top:-80px;width:250px;height:250px;border-radius:50%;border:34px solid rgba(255,106,19,.16)}
+.hd::after{content:'';position:absolute;right:70px;top:48px;width:70px;height:70px;border-radius:50%;background:rgba(255,176,0,.14)}
+.hd-inner{position:relative;z-index:2}
+.hd-eyebrow{font-family:'Poppins',sans-serif;font-size:8.5pt;letter-spacing:3px;text-transform:uppercase;color:var(--am);font-weight:600;margin:0 0 6px}
+.hd-name{font-family:'Poppins',sans-serif;font-size:31pt;font-weight:800;color:#fff;margin:0 0 4px;line-height:1.05;border-left:6px solid var(--or);padding-left:14px}
+.hd-title{font-size:11.5pt;color:#d5dbe2;font-weight:500;margin:0 0 12px;padding-left:20px}
+.hd-contact{font-size:9.3pt;color:rgba(255,255,255,.85);margin:0;padding-left:20px}
+.hd-contact a{color:inherit;text-decoration:none}
+.hd-stats{display:flex;margin-top:18px;border-top:1px solid rgba(255,255,255,.16);padding-top:12px}
+.hd-stat{flex:1;text-align:center;border-right:1px solid rgba(255,255,255,.12)}
+.hd-stat:last-child{border-right:none}
+.hd-stat-num{display:block;font-family:'Poppins',sans-serif;font-size:14pt;font-weight:700;color:var(--or);line-height:1.1}
+.hd-stat-lbl{display:block;font-size:6.8pt;letter-spacing:.5px;text-transform:uppercase;color:#aeb7c2;margin-top:2px}
+.hd-stripe{height:9px;background:repeating-linear-gradient(-45deg,var(--am) 0 10px,var(--ink) 10px 20px)}
+.main-pad{padding:22px 46px 26px}
+.sec{margin-bottom:15px}
+.sec-t{font-family:'Poppins',sans-serif;font-size:10.5pt;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--ink);display:flex;align-items:center;gap:9px;margin:0 0 9px}
+.sec-t .dot{width:10px;height:10px;background:var(--or);transform:rotate(45deg);flex-shrink:0;border-radius:2px}
+.sec-t .rule{flex:1;height:2px;background:var(--line)}
+.sum-p{font-size:10pt;color:#262626;line-height:1.6;margin:0}
+.sum-p strong{color:var(--ink);background:linear-gradient(transparent 62%,rgba(255,176,0,.4) 62%)}
+.sk-row{font-size:9.6pt;margin:0 0 6px;line-height:1.55;padding:5px 10px;background:var(--tint);border-left:3px solid var(--or);border-radius:0 5px 5px 0}
+.sk-row b{color:var(--ink)}
+.job{margin-bottom:14px;padding-left:14px;border-left:3px solid var(--ink);break-inside:avoid}
+.job-hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.job-title{font-family:'Poppins',sans-serif;font-size:11.5pt;font-weight:700;color:var(--ink)}
+.job-date{font-size:8.6pt;color:#fff;font-weight:700;white-space:nowrap;background:var(--ink);border-radius:20px;padding:2px 10px}
+.job-co{font-size:10pt;font-weight:700;margin:2px 0 0;color:var(--or)}
+.job-meta{font-size:8.8pt;color:var(--mut);margin:1px 0 6px}
+.job-sub-t{font-size:8.4pt;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--ink);background:var(--am);display:inline-block;padding:1.5px 8px;border-radius:3px;margin:6px 0 4px}
+.job-ul{padding:0 0 0 16px;margin:0 0 2px}
+.job-ul li{font-size:9.8pt;color:#262626;margin-bottom:3.5px;line-height:1.5}
+.job-ul li::marker{color:var(--or)}
+.job-ul li strong{color:var(--ink)}
+.metric{background:var(--tint);color:#b34700;font-weight:700;font-size:8.8pt;padding:.5px 6px;border-radius:20px;border:1px solid #ffc999}
+.ach-item{font-size:9.6pt;padding:6px 12px;background:var(--tint);border-left:3px solid var(--am);border-radius:0 5px 5px 0;margin-bottom:5px;line-height:1.45}
+.ach-item strong{color:var(--ink)}
+.edu{margin-bottom:6px;font-size:9.8pt}
+.edu .t{font-weight:700;color:var(--ink)}
+.edu .s{color:var(--mut)}
+.edu a{color:var(--or);font-weight:700;font-size:8.8pt;text-decoration:underline;margin-left:4px}
+.snap{display:flex;gap:8px}
+.snap-c{flex:1;text-align:center;padding:12px 6px;background:var(--ink);border-bottom:4px solid var(--or);border-radius:6px}
+.snap-n{display:block;font-family:'Poppins',sans-serif;font-size:17pt;font-weight:800;color:var(--am);line-height:1.1}
+.snap-l{display:block;font-size:7.4pt;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#d5dbe2;margin-top:4px}
+.snap-note{font-size:8pt;color:var(--mut);margin:6px 0 0;text-align:right}
+.paper-foot{padding:11px 46px;background:var(--ink);font-size:8.5pt;color:#d5dbe2;text-align:center;border-top:4px solid var(--or)}
+.paper-foot strong{color:var(--am)}
+@media print{
+@page{size:A4 portrait;margin:0}
+html,body{margin:0;background:#fff!important}
+.print-bar{display:none!important}
+.screen-wrap{padding:0!important;display:block}
+.paper{width:100%;min-height:0;box-shadow:none!important}
+*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+.sec{break-inside:avoid}
 }
-.print-bar-hint { font-size: 11px; color: rgba(255,255,255,0.55); }
-.print-bar-hint strong { color: #6fb3ff; font-weight: 700; }
-.print-btn {
-  background: linear-gradient(135deg, #2f6fd6, #1550a8);
-  color: #fff;
-  border: none;
-  padding: 8px 18px;
-  border-radius: 5px;
-  font-family: 'Inter', Arial, sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  box-shadow: 0 3px 10px rgba(47,111,214,0.45);
-}
-.print-btn:hover { opacity: 0.9; }
-
-/* ── BASE / SCREEN WRAPPER ── */
-body {
-  margin: 0; padding: 0;
-  background: #d9dde3;
-  font-family: 'Inter', Arial, Helvetica, sans-serif;
-  color: #1a1a1a;
-}
-.screen-wrap { display: flex; flex-direction: column; align-items: center; padding: 28px 16px 40px; }
-.screen-label { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: #777; margin-bottom: 12px; }
-
-/* ── A4 PAPER — SINGLE COLUMN, ATS-SAFE ── */
-.paper {
-  width: 794px;
-  min-height: 1123px;
-  background: #ffffff;
-  box-shadow: 0 6px 40px rgba(0,0,0,0.18);
-  color: #1a1a1a;
-  font-family: 'Inter', Arial, Helvetica, sans-serif;
-  font-size: 10.5pt;
-  line-height: 1.45;
-  box-sizing: border-box;
-  overflow: hidden;
-}
-
-/* ══ HEADER — gradient banner, still plain selectable text (ATS-safe) ══ */
-.hd {
-  background: linear-gradient(120deg, #0b2f66 0%, #14458f 55%, #1f63c2 100%);
-  padding: 30px 46px 22px 46px;
-  position: relative;
-  overflow: hidden;
-}
-.hd::before {
-  content: '';
-  position: absolute;
-  right: -70px; top: -90px;
-  width: 260px; height: 260px;
-  border-radius: 50%;
-  border: 46px solid rgba(255,255,255,0.06);
-}
-.hd::after {
-  content: '';
-  position: absolute;
-  right: 40px; bottom: -60px;
-  width: 140px; height: 140px;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.05);
-}
-.hd-inner { position: relative; z-index: 2; }
-.hd-eyebrow {
-  font-family: 'Poppins', sans-serif;
-  font-size: 8.5pt;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: #8fc4ff;
-  font-weight: 600;
-  margin: 0 0 6px 0;
-}
-.hd-name {
-  font-family: 'Poppins', sans-serif;
-  font-size: 28pt;
-  font-weight: 800;
-  color: #ffffff;
-  letter-spacing: 0.2px;
-  margin: 0 0 4px 0;
-  line-height: 1.05;
-}
-.hd-title {
-  font-size: 11.5pt;
-  color: #cfe3ff;
-  font-weight: 500;
-  margin: 0 0 12px 0;
-}
-.hd-contact {
-  font-size: 9.3pt;
-  color: rgba(255,255,255,0.85);
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 3px 0;
-}
-.hd-contact span { white-space: nowrap; }
-.hd-contact .sep { color: #6fa4e0; margin: 0 8px; }
-
-/* stat strip inside header */
-.hd-stats {
-  display: flex;
-  margin: 18px 0 0 0;
-  border-top: 1px solid rgba(255,255,255,0.18);
-  padding-top: 12px;
-}
-.hd-stat {
-  flex: 1;
-  text-align: center;
-  border-right: 1px solid rgba(255,255,255,0.15);
-}
-.hd-stat:last-child { border-right: none; }
-.hd-stat-num {
-  display: block;
-  font-family: 'Poppins', sans-serif;
-  font-size: 14pt;
-  font-weight: 700;
-  color: #ffe08a;
-  line-height: 1.1;
-}
-.hd-stat-lbl {
-  display: block;
-  font-size: 6.8pt;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  color: #a9c8ee;
-  margin-top: 2px;
-}
-
-/* accent stripe under header */
-.hd-stripe {
-  height: 5px;
-  background: linear-gradient(90deg, #ffb703 0%, #ffe08a 30%, #1f63c2 30%, #1f63c2 100%);
-}
-
-/* ══ MAIN CONTENT ══ */
-.main-pad { padding: 22px 46px 26px 46px; }
-
-.sec { margin-bottom: 15px; }
-.sec:last-child { margin-bottom: 0; }
-
-.sec-t {
-  font-family: 'Poppins', sans-serif;
-  font-size: 10.5pt;
-  font-weight: 700;
-  letter-spacing: 0.6px;
-  text-transform: uppercase;
-  color: #0b2f66;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 9px;
-}
-.sec-t .dot {
-  width: 9px; height: 9px;
-  border-radius: 3px;
-  background: linear-gradient(135deg, #1f63c2, #ffb703);
-  flex-shrink: 0;
-  display: inline-block;
-}
-.sec-t .rule { flex: 1; height: 2px; background: linear-gradient(90deg, #cfe0f7, transparent); border-radius: 2px; }
-
-/* summary */
-.sum-p { font-size: 10pt; color: #262626; line-height: 1.6; margin: 0; }
-.sum-p strong { color: #0b2f66; }
-
-/* skills — badge pills, real selectable text, ATS-safe */
-.skills-wrap { display: flex; flex-wrap: wrap; gap: 5px; }
-.skill-badge {
-  font-size: 8.6pt;
-  font-weight: 600;
-  padding: 3px 10px;
-  border-radius: 20px;
-  background: #eaf2fd;
-  color: #14458f;
-  border: 1px solid #cfe0f7;
-  white-space: nowrap;
-}
-
-/* job */
-.job {
-  margin-bottom: 14px;
-  padding-left: 14px;
-  border-left: 3px solid #1f63c2;
-  position: relative;
-}
-.job::before {
-  content: '';
-  position: absolute;
-  left: -6.5px; top: 3px;
-  width: 10px; height: 10px;
-  border-radius: 50%;
-  background: #ffb703;
-  border: 2px solid #ffffff;
-  box-shadow: 0 0 0 1.5px #1f63c2;
-}
-.job:last-child { margin-bottom: 0; }
-
-.job-hd {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-}
-.job-title { font-family: 'Poppins', sans-serif; font-size: 11.5pt; font-weight: 700; color: #0b2f66; }
-.job-date {
-  font-size: 8.6pt; color: #14458f; font-weight: 700; white-space: nowrap;
-  background: #eaf2fd; border-radius: 20px; padding: 2px 9px;
-}
-.job-co { font-size: 10pt; font-weight: 700; color: #1a1a1a; margin: 2px 0 0 0; }
-.job-meta { font-size: 8.8pt; color: #6a6a6a; margin: 1px 0 6px 0; }
-
-.job-sub-t {
-  font-size: 8.4pt;
-  font-weight: 700;
-  letter-spacing: 0.6px;
-  text-transform: uppercase;
-  color: #ffb703;
-  background: #0b2f66;
-  display: inline-block;
-  padding: 1.5px 8px;
-  border-radius: 3px;
-  margin: 6px 0 4px 0;
-}
-.job-ul { list-style: none; padding: 0; margin: 0 0 2px 0; }
-.job-ul li {
-  font-size: 9.8pt; color: #262626; margin-bottom: 3.5px; line-height: 1.5;
-  padding-left: 14px; position: relative;
-}
-.job-ul li::before {
-  content: '▸';
-  position: absolute; left: 0; top: 0;
-  color: #1f63c2; font-weight: 700; font-size: 9pt;
-}
-.job-ul li strong { color: #0b2f66; }
-
-/* metric pill inline */
-.metric {
-  display: inline-block;
-  background: #fff4d9;
-  color: #96650a;
-  font-weight: 700;
-  font-size: 8.8pt;
-  padding: 0.5px 6px;
-  border-radius: 20px;
-  border: 1px solid #ffe08a;
-}
-
-/* achievements — colorful cards */
-.ach-grid { display: flex; flex-direction: column; gap: 5px; }
-.ach-item {
-  font-size: 9.6pt;
-  color: #262626;
-  padding: 6px 12px;
-  background: #f5f9fe;
-  border-left: 3px solid #ffb703;
-  border-radius: 0 5px 5px 0;
-  line-height: 1.45;
-}
-.ach-item strong { color: #0b2f66; font-weight: 700; }
-
-/* two-col plain block group for education/certs — flex wrap, linear reading order */
-.plain-block { margin-bottom: 6px; font-size: 9.8pt; color: #262626; }
-.plain-block:last-child { margin-bottom: 0; }
-.plain-block .pb-title { font-weight: 700; color: #0b2f66; }
-.plain-block .pb-sub { color: #6a6a6a; }
-
-/* footer */
-.paper-foot {
-  margin-top: 8px;
-  padding: 10px 46px;
-  background: #0b2f66;
-  font-size: 8.5pt;
-  color: #cfe3ff;
-  text-align: center;
-  letter-spacing: 0.3px;
-}
-.paper-foot strong { color: #ffe08a; }
-
-/* ── PRINT ── */
-@media print {
-  @page {
-    size: A4 portrait;
-    margin: 0mm;
-  }
-  html, body {
-    margin: 0;
-    padding: 0;
-    background: #fff !important;
-  }
-  .print-bar { display: none !important; }
-  .screen-wrap {
-    background: none !important;
-    padding: 0 !important;
-    display: block;
-    width: 100%;
-  }
-  .screen-label { display: none !important; }
-  .paper {
-    width: 100%;
-    min-height: 0;
-    box-shadow: none !important;
-  }
-  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-  .job, .sec { page-break-inside: avoid; break-inside: avoid; }
-}
-
-/* ── MOBILE ── */
-@media screen and (max-width: 820px) {
-  .screen-wrap { padding: 0; background: #fff; }
-  .screen-label { display: none; }
-  .paper { width: 100%; box-shadow: none; }
-  .hd { padding: 22px 20px 18px 20px; }
-  .main-pad { padding: 18px 20px 20px 20px; }
-  .hd-stats { flex-wrap: wrap; }
-  .hd-stat { flex: 1 1 33%; margin-bottom: 8px; }
-  .job-hd { flex-direction: column; gap: 2px; }
+@media screen and (max-width:820px){
+.screen-wrap{padding:0;background:#fff}
+.paper{width:100%;box-shadow:none}
+.hd{padding:22px 20px 18px}
+.hd-name{font-size:24pt}
+.main-pad{padding:18px 20px 20px}
+.hd-stats{flex-wrap:wrap}
+.hd-stat{flex:1 1 33%;margin-bottom:8px}
+.job-hd{flex-direction:column;gap:2px}
+.snap{flex-wrap:wrap}.snap-c{flex:1 1 45%}
 }
 </style>
 </head>
 <body>
 
-<!-- PRINT BAR -->
 <div class="print-bar">
-  <span class="print-bar-hint">
-    Tip: <strong>Margins → None</strong> &nbsp;·&nbsp; <strong>Background Graphics → ON</strong> &nbsp;·&nbsp; Paper: <strong>A4</strong>
-  </span>
-  <button class="print-btn" onclick="window.print()">
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-      <polyline points="6 9 6 2 18 2 18 9"/>
-      <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
-      <rect x="6" y="14" width="12" height="8"/>
-    </svg>
-    Print / Save as PDF
-  </button>
+  <span class="print-bar-hint">Tip: <strong>Margins → None</strong> · <strong>Background Graphics → ON</strong> · Paper: <strong>A4</strong></span>
+  <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
 </div>
 
 <div class="screen-wrap">
-  <div class="screen-label">A4 Print Preview — ATS-Friendly Single Column</div>
+<div class="paper">
 
-  <div class="paper">
-
-    <!-- ══ HEADER ══ -->
-    <div class="hd">
-      <div class="hd-inner">
-        <p class="hd-eyebrow">EHS Professional &nbsp;·&nbsp; Heavy Construction &amp; Infrastructure</p>
-        <h1 class="hd-name">Ankit Verma</h1>
-        <p class="hd-title">B.Tech Mechanical Engineer &nbsp;|&nbsp; EHS Manager &nbsp;|&nbsp; HSE &amp; Safety Compliance Specialist</p>
-        <p class="hd-contact">
-          <span>Sector 47, Gurugram, Haryana</span><span class="sep">|</span>
-          <span>+91-7976544885</span><span class="sep">|</span>
-          <span>mechanicalankitv@gmail.com</span><span class="sep">|</span>
-          <span>Open to Relocation</span>
-        </p>
-        <div class="hd-stats">
-          <div class="hd-stat"><span class="hd-stat-num">8+ Yrs</span><span class="hd-stat-lbl">Experience</span></div>
-          <div class="hd-stat"><span class="hd-stat-num">10 M+</span><span class="hd-stat-lbl">Safe Man-Hours</span></div>
-          <div class="hd-stat"><span class="hd-stat-num">&#8377;10,500 Cr+</span><span class="hd-stat-lbl">Project Value</span></div>
-          <div class="hd-stat"><span class="hd-stat-num">Zero LTI</span><span class="hd-stat-lbl">Lost Time Incidents</span></div>
-          <div class="hd-stat"><span class="hd-stat-num">500+</span><span class="hd-stat-lbl">Workforce Led</span></div>
-        </div>
+  <div class="hd">
+    <div class="hd-inner">
+      <p class="hd-eyebrow">EHS Lead Auditor · Heavy Construction &amp; Infrastructure</p>
+      <h1 class="hd-name">Ankit Verma</h1>
+      <p class="hd-title">EHS Lead Auditor | EHS Manager | B.Tech Mechanical Engineer | HSE &amp; Statutory Compliance Specialist</p>
+      <p class="hd-contact">Sector 47, Gurugram, Haryana | +91-7976544885 | <a href="mailto:mechanicalankitv@gmail.com">mechanicalankitv@gmail.com</a> | Open to Relocation</p>
+      <div class="hd-stats">
+        <div class="hd-stat"><span class="hd-stat-num">8+ Yrs</span><span class="hd-stat-lbl">Experience</span></div>
+        <div class="hd-stat"><span class="hd-stat-num">10 M+</span><span class="hd-stat-lbl">Safe Man-Hours</span></div>
+        <div class="hd-stat"><span class="hd-stat-num">&#8377;10,500 Cr+</span><span class="hd-stat-lbl">Project Value</span></div>
+        <div class="hd-stat"><span class="hd-stat-num">Zero LTI</span><span class="hd-stat-lbl">Lost Time Incidents</span></div>
+        <div class="hd-stat"><span class="hd-stat-num">1,000+</span><span class="hd-stat-lbl">Workforce Led</span></div>
       </div>
     </div>
-    <div class="hd-stripe"></div>
+  </div>
+  <div class="hd-stripe"></div>
 
-    <div class="main-pad">
+  <div class="main-pad">
 
-      <!-- ══ SUMMARY ══ -->
-      <div class="sec">
-        <div class="sec-t"><span class="dot"></span>Professional Summary<span class="rule"></span></div>
-        <p class="sum-p">Results-driven Engineering Professional with <strong>8+ years of expertise</strong> in Construction Project Management, EHS Compliance, and Mechanical Operations. Proven track record managing large-scale infrastructure projects worth <strong>&#8377;10,500 Cr+</strong>, ensuring adherence to BOCW regulations, CPWD standards, and ISO 45001 safety protocols. Skilled in risk assessment, permit-to-work systems, safety audits, and incident prevention with a consistent zero-incident culture. Adept in stakeholder coordination, cost control, and site execution with hands-on experience in heavy equipment, plant operations, and contractor management across bridge, housing, and retail construction sectors.</p>
+    <div class="sec">
+      <h2 class="sec-t"><span class="dot"></span>Professional Summary<span class="rule"></span></h2>
+      <p class="sum-p">Results-driven <strong>EHS Lead Auditor and EHS Manager</strong> with <strong>8+ years</strong> across bridge, housing, high-rise, retail and hydropower projects worth <strong>&#8377;10,500 Cr+</strong>. Currently leading EHS audits at TUV Rheinland. Strong command of <strong>ISO 45001:2018, BOCW Act, Factories Act, Labour Codes 2025</strong> and <strong>HR payroll statutory compliances</strong> (EPFO, ESIC, contractor labour records). Combines <strong>project management</strong> and <strong>equipment maintenance</strong> expertise with data-driven reporting using <strong>Power BI, Power Automate, MS Project, Jira (Kanban/Scrum)</strong> and working knowledge of HTML, JavaScript, Node.js, React.js and Bootstrap. Proven record of zero-LTI delivery, audit readiness and measurable safety-culture improvement.</p>
+    </div>
+
+    <div class="sec">
+      <h2 class="sec-t"><span class="dot"></span>Career Performance Snapshot<span class="rule"></span></h2>
+      <div class="snap">
+        <div class="snap-c"><span class="snap-n" data-count="10404043">10,404,043</span><span class="snap-l">Safe Man-Hours</span></div>
+        <div class="snap-c"><span class="snap-n" data-count="88">88</span><span class="snap-l">Trainings Delivered</span></div>
+        <div class="snap-c"><span class="snap-n" data-count="48">48</span><span class="snap-l">Mock Drills Conducted</span></div>
+        <div class="snap-c"><span class="snap-n" data-count="27">27</span><span class="snap-l">Audits Conducted</span></div>
+      </div>
+      <p class="snap-note">Figures as of 1 December 2026</p>
+    </div>
+
+    <div class="sec">
+      <h2 class="sec-t"><span class="dot"></span>Core Skills<span class="rule"></span></h2>
+      <p class="sk-row"><b>EHS &amp; Auditing:</b> EHS Management, EHS Lead Auditor, ISO 45001, OHSAS 18001, Safety Audits, Incident Investigation, CAPA, HIRA, JSA, Permit to Work, LOTO, Fire Safety, Emergency Response, First Aid, PPE Management, Method Statements</p>
+      <p class="sk-row"><b>Statutory Compliance:</b> BOCW Act, Factories Act, Labour Codes 2025, HR Payroll Statutory Compliance, EPFO, ESIC, Shram Suvidha Portal, Contractor Labour Compliance, Labour Law Audits</p>
+      <p class="sk-row"><b>Project &amp; Equipment:</b> Project Management, Project Planning, Equipment Maintenance, Heavy Equipment Management, Crane &amp; Lifting Safety, Scaffolding Safety, Precast Operations, QA/QC, Cost Control, Vendor Management</p>
+      <p class="sk-row"><b>Digital &amp; Project Tools (Proficient):</b> Power BI, Power Automate, MS Office (Excel, Word, PowerPoint), MS Project, Jira, Kanban, Scrum, SAP, ERP, DPR / DMR / MIS Reporting</p>
+      <p class="sk-row"><b>Web Development (Basic):</b> HTML, JavaScript, Node.js, React.js, Bootstrap</p>
+    </div>
+
+    <div class="sec">
+      <h2 class="sec-t"><span class="dot"></span>Professional Experience<span class="rule"></span></h2>
+
+      <div class="job">
+        <div class="job-hd"><h3 class="job-title" style="margin:0">EHS Lead Auditor</h3><span class="job-date">Dec 2026 – Present</span></div>
+        <p class="job-co">TUV Rheinland</p>
+        <span class="job-sub-t">Audit Leadership &amp; Compliance</span>
+        <ul class="job-ul">
+          <li>Lead EHS audits against <strong>ISO 45001:2018</strong> and applicable Indian statutes including the <strong>BOCW Act, Factories Act and Labour Codes</strong>, assessing site safety systems, contractor management and statutory records.</li>
+          <li>Plan audit scope, lead audit teams, raise non-conformities, and verify <strong>CAPA</strong> closure with clear, evidence-based audit reports for client management.</li>
+          <li>Review HIRA, permit-to-work, lifting, working-at-height and emergency preparedness controls and advise on risk-based improvements.</li>
+        </ul>
       </div>
 
-      <!-- ══ CORE SKILLS ══ -->
-      <div class="sec">
-        <div class="sec-t"><span class="dot"></span>Core Skills<span class="rule"></span></div>
-        <div class="skills-wrap">
-          <span class="skill-badge">EHS Management</span>
-          <span class="skill-badge">ISO 45001</span>
-          <span class="skill-badge">OHSAS 18001</span>
-          <span class="skill-badge">HIRA / JSA</span>
-          <span class="skill-badge">Permit to Work</span>
-          <span class="skill-badge">Crane &amp; Lifting</span>
-          <span class="skill-badge">Scaffolding Safety</span>
-          <span class="skill-badge">Precast Operations</span>
-          <span class="skill-badge">Safety Audits</span>
-          <span class="skill-badge">Incident Investigation</span>
-          <span class="skill-badge">CAPA</span>
-          <span class="skill-badge">Fire Safety</span>
-          <span class="skill-badge">First Aid</span>
-          <span class="skill-badge">PPE Management</span>
-          <span class="skill-badge">BOCW Act</span>
-          <span class="skill-badge">Labour Codes 2025</span>
-          <span class="skill-badge">Shram Suvidha</span>
-          <span class="skill-badge">EPFO</span>
-          <span class="skill-badge">Method Statements</span>
-          <span class="skill-badge">Emergency Response</span>
-          <span class="skill-badge">Project Planning</span>
-          <span class="skill-badge">QA / QC</span>
-          <span class="skill-badge">Cost Control</span>
-          <span class="skill-badge">Heavy Equipment Mgmt</span>
-          <span class="skill-badge">Vendor Management</span>
-          <span class="skill-badge">DPR / DMR / MIS Reports</span>
-          <span class="skill-badge">ERP / SAP / MS Office</span>
-        </div>
+      <div class="job">
+        <div class="job-hd"><h3 class="job-title" style="margin:0">EHS Manager</h3><span class="job-date">Jun 2026 – Nov 2026</span></div>
+        <p class="job-co">Andritz Operation and Maintenance Pvt Ltd</p>
+        <p class="job-meta">Pare HEP (110 MW) — Hydropower Plant Operation &amp; Maintenance — &#8377;6,700 Cr — Arunachal Pradesh</p>
+        <span class="job-sub-t">HSE Implementation &amp; Compliance</span>
+        <ul class="job-ul">
+          <li>Orchestrated site-wide HSE strategy for a large <strong>Hydropower O&amp;M</strong> project, ensuring adherence to <strong>ANDRITZ HSE standards</strong> and CEA safety guidelines.</li>
+          <li>Led <strong>Lock-Out/Tag-Out (LOTO)</strong> and <strong>Permit to Work (PTW)</strong> for high-voltage electro-mechanical systems, turbine servicing and switchyard operations.</li>
+          <li>Supervised high-risk activities including <strong>confined space entries</strong> (penstocks, draft tubes) and checklist-based lifting tool inspections for heavy generator components.</li>
+          <li>Drove the <strong>SAFER CARDS observation program</strong> and internal hazard training to build a proactive zero-harm culture.</li>
+          <li>Developed emergency protocols for flood risk, water rescue and confined space extraction, in compliance with <strong>ISO 45001:2018</strong>.</li>
+        </ul>
       </div>
 
-      <!-- ══ EXPERIENCE ══ -->
-      <div class="sec">
-        <div class="sec-t"><span class="dot"></span>Professional Experience<span class="rule"></span></div>
-
-        <!-- JOB 1 -->
-        <div class="job">
-          <div class="job-hd">
-            <span class="job-title">EHS Manager</span>
-            <span class="job-date">June 2026 – Present</span>
-          </div>
-          <p class="job-co">Andritz Operation and Maintenance Pvt Ltd</p>
-          <p class="job-meta">Pare HEP (110 MW) — Hydropower Plant Operation &amp; Maintenance — &#8377;6,700 Cr — Arunachal Pradesh</p>
-          <span class="job-sub-t">HSE Implementation &amp; Compliance</span>
-          <ul class="job-ul">
-            <li>Orchestrated the site-wide HSE strategy for a large-scale <strong>Hydropower Plant Operation &amp; Maintenance (O&amp;M)</strong> project, ensuring strict adherence to <strong>ANDRITZ HSE standards</strong> and CEA safety guidelines.</li>
-            <li>Led implementation of robust <strong>Lock-Out/Tag-Out (LOTO)</strong> and <strong>Permit to Work (PTW)</strong> procedures for high-voltage electro-mechanical systems, turbine servicing, and switchyard operations.</li>
-            <li>Supervised critical high-risk activities including <strong>confined space entries</strong> (penstocks and draft tubes) and executed rigorous checklist-based lifting tool inspections for heavy generator components.</li>
-            <li>Facilitated comprehensive safety briefings and internal hazard training, driving the <strong>SAFER CARDS observation program</strong> to establish a proactive, zero-harm safety culture across the site.</li>
-            <li>Developed and executed emergency protocols tailored for hydropower hazards, including flood risk management, water rescues, and confined space extractions, maintaining compliance with <strong>ISO 45001:2018</strong>.</li>
-          </ul>
-        </div>
-
-        <!-- JOB 1b -->
-        <div class="job">
-          <div class="job-hd">
-            <span class="job-title">EHS Manager</span>
-            <span class="job-date">Jan 2026 – Present</span>
-          </div>
-          <p class="job-co">JN Lighting India LLP</p>
-          <p class="job-meta">Client: IKEA India Pvt Ltd — High-Rise Building Construction (12 Floors) — &#8377;6,700 Cr — Sector 47, Gurugram</p>
-          <span class="job-sub-t">HSE Implementation &amp; Compliance</span>
-          <ul class="job-ul">
-            <li>Designed and deployed a comprehensive HSE Management System aligned with ISO 45001:2018 and IKEA India safety standards for a <strong>12-storey high-rise building project</strong> with <strong>1,000+ daily workforce</strong>.</li>
-            <li>Managed critical high-rise safety operations including working at height protocols, fall protection systems, edge protection, and vertical material handling up to 12th floor level.</li>
-            <li>Established Emergency Response Plans, fire safety protocols, and a robust Permit to Work (PTW) system for hot work, working at height, confined space, and electrical isolation.</li>
-            <li>Supervised EHS compliance across <strong>15+ contractors and subcontractors</strong>; ensured 100% adherence to BOCW Act, Factories Act, and Indian Labour Codes 2025.</li>
-            <li>Managed statutory submissions on Shram Suvidha Portal, EPFO, and State BOCW websites; cleared all regulatory audits and third-party inspections.</li>
-          </ul>
-          <span class="job-sub-t">Training &amp; Safety Culture</span>
-          <ul class="job-ul">
-            <li>Delivered daily toolbox talks, weekly safety meetings, and 100%-compliant induction programs; introduced <strong>Safety Observation Card (SOC) system</strong> improving near-miss reporting measurably.</li>
-            <li>Trained supervisors in HIRA, JSA, and Method Statement review; coordinated with IKEA PMC and client representatives for joint safety audits.</li>
-          </ul>
-        </div>
-
-        <!-- JOB 2 -->
-        <div class="job">
-          <div class="job-hd">
-            <span class="job-title">Senior Safety Officer</span>
-            <span class="job-date">Aug 2024 – Jan 2026</span>
-          </div>
-          <p class="job-co">Molethu PMC Pvt Ltd.</p>
-          <p class="job-meta">Client: NBCC (India) Ltd. — PMAY Housing Project — &#8377;217 Cr — Port Blair, A&amp;N Islands</p>
-          <span class="job-sub-t">Site Safety Management</span>
-          <ul class="job-ul">
-            <li>Independently managed EHS operations for a <strong>500+ workforce</strong> residential project under PM Awas Yojana; prepared HSE plans, HIRA reports, and Emergency Response procedures.</li>
-            <li>Conducted daily inspections of formwork, scaffolding, and electrical installations; issued NCRs, tracked closure, and managed third-party certification of all lifting equipment.</li>
-            <li>Achieved <span class="metric">1 Million Safe Man-Hours</span> without LTI — formally commended by NBCC (India) Ltd. through a letter of appreciation.</li>
-            <li>Launched a safety reward &amp; recognition programme improving contractor hazard reporting by <span class="metric">+25%</span> within six months.</li>
-          </ul>
-        </div>
-
-        <!-- JOB 3 -->
-        <div class="job">
-          <div class="job-hd">
-            <span class="job-title">Safety Officer</span>
-            <span class="job-date">Oct 2019 – Aug 2024</span>
-          </div>
-          <p class="job-co">SPS Construction India Pvt. Ltd.</p>
-          <p class="job-meta">Client: Assam PWD — Kumar Bhaskar Varma Bridge, Guwahati — &#8377;3,600 Cr — PMC: Systra (France)</p>
-          <span class="job-sub-t">High-Risk Operations Safety</span>
-          <ul class="job-ul">
-            <li>Primary Safety Officer for a mega bridge project — supervised river pile foundations, precast segment casting, launching gantry operations, and high-rise pier construction.</li>
-            <li>Managed all crane lifting, rigging, and shifting of precast bridge segments; enforced lift plans, rigging calculations, and exclusion zones for every critical lift.</li>
-            <li>Oversaw launching gantry erection and dismantling, traveller form operations, and cantilever segment launching — among the highest-risk activities on the project.</li>
-            <li>Performed JSA and Method Statement reviews for all critical activities; inspected tower cranes, batching plants, gantry systems, and heavy earthmoving equipment daily.</li>
-          </ul>
-          <span class="job-sub-t">Impact &amp; Recognition</span>
-          <ul class="job-ul">
-            <li>Contributed to <span class="metric">9 Million Safe Man-Hours</span> — zero fatalities throughout tenure; awarded Safety &amp; Maintenance Excellence Award by SPS Construction India.</li>
-            <li>Reduced machinery downtime by <span class="metric">15%</span> through structured pre-shift inspections and maintenance coordination with plant teams.</li>
-            <li>Issued <strong>1,000+ Purchase Orders and 200+ Work Orders</strong> using ERP systems; led site coordination with contractors, consultants, and client teams.</li>
-          </ul>
-        </div>
+      <div class="job">
+        <div class="job-hd"><h3 class="job-title" style="margin:0">EHS Manager</h3><span class="job-date">Jan 2026 – May 2026</span></div>
+        <p class="job-co">JN Lighting India LLP</p>
+        <p class="job-meta">Client: IKEA India Pvt Ltd — High-Rise Building Construction (12 Floors) — &#8377;6,700 Cr — Sector 47, Gurugram</p>
+        <span class="job-sub-t">HSE Implementation &amp; Compliance</span>
+        <ul class="job-ul">
+          <li>Designed and deployed an HSE Management System aligned with ISO 45001:2018 and IKEA India standards for a <strong>12-storey high-rise</strong> with <strong>1,000+ daily workforce</strong>.</li>
+          <li>Managed working-at-height, fall protection, edge protection and vertical material handling up to the 12th floor.</li>
+          <li>Established Emergency Response Plans, fire safety protocols and a PTW system for hot work, height, confined space and electrical isolation.</li>
+          <li>Supervised EHS compliance of <strong>15+ contractors</strong>; ensured adherence to BOCW Act, Factories Act and Labour Codes 2025.</li>
+          <li>Managed statutory submissions on Shram Suvidha, EPFO and State BOCW portals; cleared all regulatory audits and third-party inspections.</li>
+          <li>Delivered toolbox talks and inductions; introduced a <strong>Safety Observation Card (SOC)</strong> system and trained supervisors in HIRA, JSA and Method Statement review.</li>
+        </ul>
       </div>
 
-      <!-- ══ KEY ACHIEVEMENTS ══ -->
-      <div class="sec">
-        <div class="sec-t"><span class="dot"></span>Key Achievements &amp; Impact<span class="rule"></span></div>
-        <div class="ach-grid">
-          <div class="ach-item"><strong>10 Million+ Safe Man-Hours</strong> — across 3 major national projects, zero career fatalities.</div>
-          <div class="ach-item"><strong>&#8377;10,500 Cr+ Projects</strong> — managed end-to-end with zero statutory non-compliance.</div>
-          <div class="ach-item"><strong>Machinery Downtime –15%</strong> — via structured pre-shift inspection programme at SPS.</div>
-          <div class="ach-item"><strong>Near-Miss Reporting +25%</strong> — through hazard observation &amp; reward recognition system.</div>
-          <div class="ach-item"><strong>NBCC Letter of Appreciation</strong> — for 1M Safe Man-Hours milestone, PMAY Port Blair.</div>
-          <div class="ach-item"><strong>Excellence Award – SPS Construction</strong> — Safety &amp; Maintenance Excellence, Bridge Project.</div>
-        </div>
+      <div class="job">
+        <div class="job-hd"><h3 class="job-title" style="margin:0">Senior Safety Officer</h3><span class="job-date">Aug 2024 – Jan 2026</span></div>
+        <p class="job-co">Molethu PMC Pvt Ltd.</p>
+        <p class="job-meta">Client: NBCC (India) Ltd. — PMAY Housing Project — &#8377;217 Cr — Port Blair, A&amp;N Islands</p>
+        <ul class="job-ul">
+          <li>Independently managed EHS for a <strong>500+ workforce</strong> residential project; prepared HSE plans, HIRA reports and Emergency Response procedures.</li>
+          <li>Inspected formwork, scaffolding and electrical installations daily; issued NCRs, tracked closure and managed third-party certification of lifting equipment.</li>
+          <li>Achieved <span class="metric">1 Million Safe Man-Hours</span> without LTI, commended by NBCC (India) Ltd.</li>
+          <li>Launched a reward &amp; recognition programme improving hazard reporting by <span class="metric">+25%</span> in six months.</li>
+        </ul>
       </div>
 
-      <!-- ══ EDUCATION ══ -->
-      <div class="sec">
-        <div class="sec-t"><span class="dot"></span>Education<span class="rule"></span></div>
-        <div class="plain-block"><span class="pb-title">B.Tech – Mechanical Engineering</span> — <span class="pb-sub">IEC College of Engineering &amp; Technology, Noida, 2019</span></div>
-        <div class="plain-block"><span class="pb-title">Diploma – Industrial Safety</span> — <span class="pb-sub">IHSM, Delhi, 2020</span></div>
-        <div class="plain-block"><span class="pb-title">Professional First Aid Trainer</span> — <span class="pb-sub">Shri Arvind Foundation, Delhi, 2020</span></div>
-        <div class="plain-block"><span class="pb-title">Project Management Diploma</span> — <span class="pb-sub">IIT Guwahati, 2025</span></div>
-        <div class="plain-block"><span class="pb-title">IOSH Managing Safely</span> — <span class="pb-sub">2026</span></div>
+      <div class="job">
+        <div class="job-hd"><h3 class="job-title" style="margin:0">Safety Officer</h3><span class="job-date">Oct 2019 – Aug 2024</span></div>
+        <p class="job-co">SPS Construction India Pvt. Ltd.</p>
+        <p class="job-meta">Client: Assam PWD — Kumar Bhaskar Varma Bridge, Guwahati — &#8377;3,600 Cr — PMC: Systra (France)</p>
+        <ul class="job-ul">
+          <li>Primary Safety Officer for a mega bridge project: river pile foundations, precast segment casting, launching gantry and high-rise pier construction.</li>
+          <li>Managed crane lifting, rigging and shifting of precast segments; enforced lift plans, rigging calculations and exclusion zones.</li>
+          <li>Oversaw launching gantry erection/dismantling and cantilever segment launching; reviewed JSA and Method Statements for all critical activities.</li>
+          <li>Contributed to <span class="metric">9 Million Safe Man-Hours</span> with zero fatalities; awarded Safety &amp; Maintenance Excellence Award.</li>
+          <li>Reduced machinery downtime by <span class="metric">15%</span> via structured pre-shift inspections and <strong>equipment maintenance</strong> coordination.</li>
+          <li>Issued <strong>1,000+ Purchase Orders and 200+ Work Orders</strong> in ERP; coordinated contractors, consultants and client teams.</li>
+        </ul>
       </div>
+    </div>
 
-      <!-- ══ AWARDS & CERTS ══ -->
-      <div class="sec">
-        <div class="sec-t"><span class="dot"></span>Awards &amp; Certifications<span class="rule"></span></div>
-        <div class="ach-grid">
-          <div class="ach-item"><strong>GATE 2020</strong> — Mechanical Engineering, AIR 6306</div>
-          <div class="ach-item">Safety &amp; Maintenance Excellence Award — SPS Construction India</div>
-          <div class="ach-item">Appreciation Certificate — NBCC (India) Ltd. for 1 Million Man-Hours</div>
-          <div class="ach-item">Member — FSAI (Fire &amp; Security Association of India), 2025</div>
-        </div>
-      </div>
+    <div class="sec">
+      <h2 class="sec-t"><span class="dot"></span>Key Achievements<span class="rule"></span></h2>
+      <div class="ach-item"><strong>10 Million+ Safe Man-Hours</strong> across 3 major national projects, zero fatalities.</div>
+      <div class="ach-item"><strong>&#8377;10,500 Cr+ Projects</strong> managed with zero statutory non-compliance.</div>
+      <div class="ach-item"><strong>Machinery Downtime –15%</strong> and <strong>Hazard Reporting +25%</strong> through inspection and recognition programmes.</div>
+      <div class="ach-item"><strong>NBCC Letter of Appreciation</strong> and <strong>SPS Excellence Award</strong> for safety performance.</div>
+    </div>
 
-      <!-- ══ TECHNICAL TOOLS ══ -->
-      <div class="sec">
-        <div class="sec-t"><span class="dot"></span>Technical Tools<span class="rule"></span></div>
-        <div class="skills-wrap">
-          <span class="skill-badge">MS Office</span>
-          <span class="skill-badge">SAP</span>
-          <span class="skill-badge">ERP</span>
-          <span class="skill-badge">CRM</span>
-          <span class="skill-badge">AutoCAD (Basic)</span>
-          <span class="skill-badge">Safety Audit &amp; Inspection Tools</span>
-          <span class="skill-badge">HIRA / JSA / Risk Register</span>
-          <span class="skill-badge">Shram Suvidha</span>
-          <span class="skill-badge">EPFO</span>
-          <span class="skill-badge">BOCW Portals</span>
-          <span class="skill-badge">Labour Law Compliance Auditing</span>
-        </div>
-      </div>
+    <div class="sec">
+      <h2 class="sec-t"><span class="dot"></span>Education &amp; Certifications<span class="rule"></span></h2>
+      <!-- Put your PDFs in a folder named "certificates" next to this file, or replace each href with a Google Drive / website link -->
+      <div class="edu"><span class="t">B.Tech – Mechanical Engineering</span> — <span class="s">IEC College of Engineering &amp; Technology, Noida, 2019</span> <a href="certificates/btech-mechanical-engineering.pdf" target="_blank" rel="noopener">Download Certificate (PDF)</a></div>
+      <div class="edu"><span class="t">Diploma – Industrial Safety</span> — <span class="s">IHSM, Delhi, 2020</span> <a href="certificates/diploma-industrial-safety.pdf" target="_blank" rel="noopener">Download Certificate (PDF)</a></div>
+      <div class="edu"><span class="t">Professional First Aid Trainer</span> — <span class="s">Shri Arvind Foundation, Delhi, 2020</span> <a href="certificates/first-aid-trainer.pdf" target="_blank" rel="noopener">Download Certificate (PDF)</a></div>
+      <div class="edu"><span class="t">Project Management Diploma</span> — <span class="s">IIT Guwahati, 2025</span> <a href="certificates/project-management-diploma.pdf" target="_blank" rel="noopener">Download Certificate (PDF)</a></div>
+      <div class="edu"><span class="t">IOSH Managing Safely</span> — <span class="s">2026</span> <a href="certificates/iosh-managing-safely.pdf" target="_blank" rel="noopener">Download Certificate (PDF)</a></div>
+      <div class="edu"><span class="t">GATE 2020 – Mechanical Engineering</span> — <span class="s">AIR 6306</span> <a href="certificates/gate-2020-scorecard.pdf" target="_blank" rel="noopener">Download Scorecard (PDF)</a></div>
+      <div class="edu"><span class="t">Member – FSAI</span> — <span class="s">Fire &amp; Security Association of India, 2025</span></div>
+    </div>
 
-    </div><!-- /main-pad -->
+  </div>
 
-    <!-- FOOTER -->
-    <div class="paper-foot"><strong>Ankit Verma</strong> &nbsp;·&nbsp; mechanicalankitv@gmail.com &nbsp;·&nbsp; +91-7976544885 &nbsp;·&nbsp; EHS &amp; HSE Professional</div>
+  <div class="paper-foot"><strong>Ankit Verma</strong> · mechanicalankitv@gmail.com · +91-7976544885 · EHS Lead Auditor</div>
 
-  </div><!-- /paper -->
-</div><!-- /screen-wrap -->
-
+</div>
+</div>
+<script>
+(function(){
+  var els=document.querySelectorAll('[data-count]');
+  function fmt(n){return n.toLocaleString('en-IN');}
+  function final(){els.forEach(function(e){e.textContent=fmt(+e.dataset.count);});}
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){return;}
+  els.forEach(function(e){
+    var t=+e.dataset.count,d=1600,st=null;
+    e.textContent='0';
+    function step(ts){
+      if(!st)st=ts;
+      var p=Math.min((ts-st)/d,1),v=Math.floor(t*(1-Math.pow(1-p,3)));
+      e.textContent=fmt(p<1?v:t);
+      if(p<1)requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+  window.addEventListener('beforeprint',final);
+})();
+</script>
 </body>
 </html>
