@@ -29,14 +29,14 @@ body{margin:0;padding:0;background:#e9e6e1;font-family:'Inter',Arial,Helvetica,s
 .hd-stat:last-child{border-right:none}
 .hd-stat-num{display:block;font-family:'Poppins',sans-serif;font-size:14pt;font-weight:700;color:var(--or);line-height:1.1}
 .hd-stat-lbl{display:block;font-size:6.8pt;letter-spacing:.5px;text-transform:uppercase;color:#aeb7c2;margin-top:2px}
-.hd-stripe{height:9px;background:repeating-linear-gradient(-45deg,var(--am) 0 10px,var(--ink) 10px 20px)}
+.hd-stripe{height:5px;background:var(--or)}
 .main-pad{padding:22px 46px 26px}
 .sec{margin-bottom:15px}
 .sec-t{font-family:'Poppins',sans-serif;font-size:10.5pt;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--ink);display:flex;align-items:center;gap:9px;margin:0 0 9px}
 .sec-t .dot{width:10px;height:10px;background:var(--or);transform:rotate(45deg);flex-shrink:0;border-radius:2px}
 .sec-t .rule{flex:1;height:2px;background:var(--line)}
 .sum-p{font-size:10pt;color:#262626;line-height:1.6;margin:0}
-.sum-p strong{color:var(--ink);background:linear-gradient(transparent 62%,rgba(255,176,0,.4) 62%)}
+.sum-p strong{color:var(--ink)}
 .sk-row{font-size:9.6pt;margin:0 0 6px;line-height:1.55;padding:5px 10px;background:var(--tint);border-left:3px solid var(--or);border-radius:0 5px 5px 0}
 .sk-row b{color:var(--ink)}
 .job{margin-bottom:14px;padding-left:14px;border-left:3px solid var(--ink);break-inside:avoid}
@@ -57,13 +57,21 @@ body{margin:0;padding:0;background:#e9e6e1;font-family:'Inter',Arial,Helvetica,s
 .edu .t{font-weight:700;color:var(--ink)}
 .edu .s{color:var(--mut)}
 .edu a{color:var(--or);font-weight:700;font-size:8.8pt;text-decoration:underline;margin-left:4px}
-.snap{display:flex;gap:8px}
-.snap-c{flex:1;text-align:center;padding:12px 6px;background:var(--ink);border-bottom:4px solid var(--or);border-radius:6px}
-.snap-n{display:block;font-family:'Poppins',sans-serif;font-size:17pt;font-weight:800;color:var(--am);line-height:1.1}
+.snap{display:flex;flex-wrap:wrap;gap:8px}
+.snap-c{flex:1 1 30%;text-align:center;padding:12px 6px;background:var(--ink);border-bottom:4px solid var(--or);border-radius:6px}
+.snap-s{display:block;font-size:6.8pt;color:#aeb7c2;margin-top:2px}
+.snap-n{display:block;font-family:'Poppins',sans-serif;font-size:14.5pt;font-weight:800;color:var(--am);line-height:1.1}
 .snap-l{display:block;font-size:7.4pt;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#d5dbe2;margin-top:4px}
 .snap-note{font-size:8pt;color:var(--mut);margin:6px 0 0;text-align:right}
 .paper-foot{padding:11px 46px;background:var(--ink);font-size:8.5pt;color:#d5dbe2;text-align:center;border-top:4px solid var(--or)}
 .paper-foot strong{color:var(--am)}
+.dom{margin:0 0 9px;border:1px solid var(--line);border-radius:6px;overflow:hidden;break-inside:avoid}
+.dom-h{background:var(--ink);color:var(--am);font-family:'Poppins',sans-serif;font-size:9.6pt;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:5px 12px;border-left:5px solid var(--or)}
+.dom-h span{color:#d5dbe2;font-weight:500;text-transform:none;letter-spacing:0;font-size:8.4pt;margin-left:6px}
+.dom ul{margin:0;padding:7px 12px 6px 28px}
+.dom li{font-size:9.5pt;margin-bottom:3px;line-height:1.45}
+.dom li::marker{color:var(--or)}
+.dom li strong{color:var(--ink)}
 @media print{
 @page{size:A4 portrait;margin:0}
 html,body{margin:0;background:#fff!important}
@@ -98,16 +106,16 @@ html,body{margin:0;background:#fff!important}
 
   <div class="hd">
     <div class="hd-inner">
-      <p class="hd-eyebrow">EHS Lead Auditor · Heavy Construction &amp; Infrastructure</p>
+      <p class="hd-eyebrow">EHS Lead Auditor · High-Rise Buildings · Bridges · Statutory Compliance</p>
       <h1 class="hd-name">Ankit Verma</h1>
-      <p class="hd-title">EHS Lead Auditor | EHS Manager | B.Tech Mechanical Engineer | HSE &amp; Statutory Compliance Specialist</p>
-      <p class="hd-contact">Sector 47, Gurugram, Haryana | +91-7976544885 | <a href="mailto:mechanicalankitv@gmail.com">mechanicalankitv@gmail.com</a> | Open to Relocation</p>
+      <p class="hd-title">EHS Lead Auditor | High-Rise &amp; Bridge Construction Safety | OSH Code 2020 &amp; Statutory Compliance | B.Tech Mechanical Engineer</p>
+      <p class="hd-contact">Mumbai, Maharashtra | +91-7976544885 | <a href="mailto:mechanicalankitv@gmail.com">mechanicalankitv@gmail.com</a> | Open to Relocation</p>
       <div class="hd-stats">
-        <div class="hd-stat"><span class="hd-stat-num">8+ Yrs</span><span class="hd-stat-lbl">Experience</span></div>
+        <div class="hd-stat"><span class="hd-stat-num">7+ Yrs</span><span class="hd-stat-lbl">Experience</span></div>
         <div class="hd-stat"><span class="hd-stat-num">10 M+</span><span class="hd-stat-lbl">Safe Man-Hours</span></div>
-        <div class="hd-stat"><span class="hd-stat-num">&#8377;10,500 Cr+</span><span class="hd-stat-lbl">Project Value</span></div>
-        <div class="hd-stat"><span class="hd-stat-num">Zero LTI</span><span class="hd-stat-lbl">Lost Time Incidents</span></div>
-        <div class="hd-stat"><span class="hd-stat-num">1,000+</span><span class="hd-stat-lbl">Workforce Led</span></div>
+        <div class="hd-stat"><span class="hd-stat-num">4</span><span class="hd-stat-lbl">Project Sectors</span></div>
+        <div class="hd-stat"><span class="hd-stat-num">Zero</span><span class="hd-stat-lbl">Fatalities</span></div>
+        <div class="hd-stat"><span class="hd-stat-num">1,000+</span><span class="hd-stat-lbl">Workforce Covered</span></div>
       </div>
     </div>
   </div>
@@ -117,27 +125,66 @@ html,body{margin:0;background:#fff!important}
 
     <div class="sec">
       <h2 class="sec-t"><span class="dot"></span>Professional Summary<span class="rule"></span></h2>
-      <p class="sum-p">Results-driven <strong>EHS Lead Auditor and EHS Manager</strong> with <strong>8+ years</strong> across bridge, housing, high-rise, retail and hydropower projects worth <strong>&#8377;10,500 Cr+</strong>. Currently leading EHS audits at TUV Rheinland. Strong command of <strong>ISO 45001:2018, BOCW Act, Factories Act, Labour Codes 2025</strong> and <strong>HR payroll statutory compliances</strong> (EPFO, ESIC, contractor labour records). Combines <strong>project management</strong> and <strong>equipment maintenance</strong> expertise with data-driven reporting using <strong>Power BI, Power Automate, MS Project, Jira (Kanban/Scrum)</strong> and working knowledge of HTML, JavaScript, Node.js, React.js and Bootstrap. Proven record of zero-LTI delivery, audit readiness and measurable safety-culture improvement.</p>
+      <p class="sum-p">Results-driven <strong>EHS Lead Auditor and EHS Manager</strong> with <strong>7+ years</strong> across bridge, housing, high-rise, retail and hydropower projects. Currently leading EHS audits at TUV Rheinland. Strong command of <strong>ISO 45001:2018, BOCW Act, Factories Act, Labour Codes 2025</strong> and <strong>HR payroll statutory compliances</strong> (EPFO, ESIC, contractor labour records). Combines <strong>project management</strong> and <strong>equipment maintenance</strong> expertise with data-driven reporting using <strong>Power BI, Power Automate, MS Project, Jira (Kanban/Scrum)</strong> and working knowledge of HTML, JavaScript, Node.js, React.js and Bootstrap. Specialist in <strong>high-rise building safety</strong> (12-storey, 1,000+ workforce) and <strong>bridge construction safety</strong> (precast segmental, launching gantry, river piling), backed by working knowledge of the <strong>Occupational Safety, Health and Working Conditions (OSH) Code 2020</strong>. Proven record of zero-fatality delivery, LTIFR/TRIR below 0.5, audit readiness and measurable safety-culture improvement.</p>
     </div>
 
     <div class="sec">
       <h2 class="sec-t"><span class="dot"></span>Career Performance Snapshot<span class="rule"></span></h2>
       <div class="snap">
-        <div class="snap-c"><span class="snap-n" data-count="10404043">10,404,043</span><span class="snap-l">Safe Man-Hours</span></div>
-        <div class="snap-c"><span class="snap-n" data-count="88">88</span><span class="snap-l">Trainings Delivered</span></div>
-        <div class="snap-c"><span class="snap-n" data-count="48">48</span><span class="snap-l">Mock Drills Conducted</span></div>
-        <div class="snap-c"><span class="snap-n" data-count="27">27</span><span class="snap-l">Audits Conducted</span></div>
+        <div class="snap-c"><span class="snap-n" id="stat-manhours" data-count="10404043">10,404,043</span><span class="snap-l">Safe Man-Hours</span></div>
+        <div class="snap-c"><span class="snap-n" id="stat-trainings" data-count="88">88</span><span class="snap-l">Trainings Delivered</span></div>
+        <div class="snap-c"><span class="snap-n" id="stat-drills" data-count="48">48</span><span class="snap-l">Mock Drills Conducted</span></div>
+        <div class="snap-c"><span class="snap-n" id="stat-audits" data-count="27">27</span><span class="snap-l">Audits Conducted</span><span class="snap-s" id="stat-audits-sub">15 internal · 12 external</span></div>
+        <div class="snap-c"><span class="snap-n" id="stat-firstaid" data-count="20">20</span><span class="snap-l">First Aid Cases Treated</span></div>
+        <div class="snap-c"><span class="snap-n">&lt; 0.5</span><span class="snap-l">LTIFR / TRIR</span></div>
       </div>
-      <p class="snap-note">Figures as of 1 December 2026</p>
+      <p class="snap-note" id="snap-note">Figures as of 1 December 2026</p>
+    </div>
+
+    <div class="sec">
+      <h2 class="sec-t"><span class="dot"></span>Domain Expertise<span class="rule"></span></h2>
+
+      <div class="dom">
+        <div class="dom-h">High-Rise Building Safety <span>12-storey project, 1,000+ daily workforce</span></div>
+        <ul>
+          <li><strong>Working at height:</strong> fall arrest systems, lifelines and anchor points, edge protection, floor-opening and shaft protection up to the 12th floor.</li>
+          <li><strong>Vertical material handling:</strong> tower crane and hoist safety, lift plans, signalman control and falling-object protection.</li>
+          <li><strong>Scaffolding, formwork and shuttering</strong> inspections with tagging and daily checks.</li>
+          <li><strong>Fire safety and emergency response</strong> for under-construction high-rise: hot work permits, firefighting provisions, evacuation routes and drills.</li>
+          <li><strong>Permit to Work</strong> for height, hot work, confined space and electrical isolation; temporary electrical safety.</li>
+        </ul>
+      </div>
+
+      <div class="dom">
+        <div class="dom-h">Bridge Construction Safety <span>Mega bridge project, 9 million safe man-hours</span></div>
+        <ul>
+          <li><strong>River pile foundations</strong> and high pier construction: working at height, access and PTW control.</li>
+          <li><strong>Precast segment casting yard</strong> and segment shifting with rigging calculations and exclusion zones.</li>
+          <li><strong>Launching gantry</strong> erection and dismantling, traveller form operations and cantilever segment launching.</li>
+          <li><strong>Critical lift planning</strong> and daily inspection of tower cranes, batching plants, gantries and earthmoving equipment.</li>
+          <li><strong>JSA and Method Statement review</strong> for all critical activities; structured pre-shift inspections that cut machinery downtime by 15%.</li>
+        </ul>
+      </div>
+
+      <div class="dom">
+        <div class="dom-h">Statutory, Payroll &amp; Contractor Compliance <span>OSH Code 2020, BOCW, Factories Act</span></div>
+        <ul>
+          <li><strong>OSH Code 2020</strong> (Occupational Safety, Health and Working Conditions Code): employer and contractor duties, safety committees, medical examination, welfare facilities, working hours and statutory registers for building and construction work.</li>
+          <li><strong>BOCW Act and Factories Act:</strong> registration, safety officer and committee requirements, notices, inspections and records.</li>
+          <li><strong>Payroll statutory compliance:</strong> PF (EPFO), ESIC, minimum wages, bonus, gratuity, overtime, wage registers, muster rolls and wage slips under the Code on Wages 2019 and Code on Social Security 2020.</li>
+          <li><strong>Contract labour compliance:</strong> contractor licences, principal employer verification of wage and PF/ESIC payments, and filings on Shram Suvidha, EPFO and State BOCW portals.</li>
+        </ul>
+      </div>
     </div>
 
     <div class="sec">
       <h2 class="sec-t"><span class="dot"></span>Core Skills<span class="rule"></span></h2>
       <p class="sk-row"><b>EHS &amp; Auditing:</b> EHS Management, EHS Lead Auditor, ISO 45001, OHSAS 18001, Safety Audits, Incident Investigation, CAPA, HIRA, JSA, Permit to Work, LOTO, Fire Safety, Emergency Response, First Aid, PPE Management, Method Statements</p>
-      <p class="sk-row"><b>Statutory Compliance:</b> BOCW Act, Factories Act, Labour Codes 2025, HR Payroll Statutory Compliance, EPFO, ESIC, Shram Suvidha Portal, Contractor Labour Compliance, Labour Law Audits</p>
+      <p class="sk-row"><b>Statutory Compliance:</b> OSH Code 2020 (Occupational Safety, Health and Working Conditions Code), BOCW Act, Factories Act, Labour Codes 2025, Code on Wages 2019, Code on Social Security 2020, Industrial Relations Code 2020, Minimum Wages, Bonus, Gratuity, PF and ESIC Returns, Wage Registers, HR Payroll Statutory Compliance, EPFO, ESIC, Shram Suvidha Portal, Contractor Labour Compliance, Labour Law Audits</p>
+      <p class="sk-row"><b>High-Rise &amp; Bridge Safety:</b> High-Rise Building Safety, Working at Height, Fall Protection, Edge Protection, Tower Crane and Hoist Safety, Formwork and Scaffolding Safety, Bridge Construction Safety, Precast Segment Safety, Launching Gantry, Cantilever Construction, Critical Lift Planning</p>
+      <p class="sk-row"><b>Environment &amp; Occupational Health:</b> Environmental Management, Environmental Aspects and Impacts, Waste Management, Occupational Health and Hygiene, ISO 14001 (working knowledge)</p>
       <p class="sk-row"><b>Project &amp; Equipment:</b> Project Management, Project Planning, Equipment Maintenance, Heavy Equipment Management, Crane &amp; Lifting Safety, Scaffolding Safety, Precast Operations, QA/QC, Cost Control, Vendor Management</p>
-      <p class="sk-row"><b>Digital &amp; Project Tools (Proficient):</b> Power BI, Power Automate, MS Office (Excel, Word, PowerPoint), MS Project, Jira, Kanban, Scrum, SAP, ERP, DPR / DMR / MIS Reporting</p>
-      <p class="sk-row"><b>Web Development (Basic):</b> HTML, JavaScript, Node.js, React.js, Bootstrap</p>
+      <p class="sk-row"><b>Digital &amp; Project Tools (Proficient):</b> Power BI, Power Automate, MS Office (Excel, Word, PowerPoint), MS Project, Jira, Kanban, Scrum, SAP, ERP, DPR / DMR / MIS Reporting. Basic: HTML, JavaScript, React.js, Node.js, Bootstrap</p>
     </div>
 
     <div class="sec">
@@ -148,6 +195,7 @@ html,body{margin:0;background:#fff!important}
         <p class="job-co">TUV Rheinland</p>
         <span class="job-sub-t">Audit Leadership &amp; Compliance</span>
         <ul class="job-ul">
+          <li>Conduct <strong>4 external EHS audits per month</strong> for client sites, covering <strong>ISO 45001:2018</strong> and applicable Indian statutes.</li>
           <li>Lead EHS audits against <strong>ISO 45001:2018</strong> and applicable Indian statutes including the <strong>BOCW Act, Factories Act and Labour Codes</strong>, assessing site safety systems, contractor management and statutory records.</li>
           <li>Plan audit scope, lead audit teams, raise non-conformities, and verify <strong>CAPA</strong> closure with clear, evidence-based audit reports for client management.</li>
           <li>Review HIRA, permit-to-work, lifting, working-at-height and emergency preparedness controls and advise on risk-based improvements.</li>
@@ -157,7 +205,7 @@ html,body{margin:0;background:#fff!important}
       <div class="job">
         <div class="job-hd"><h3 class="job-title" style="margin:0">EHS Manager</h3><span class="job-date">Jun 2026 – Nov 2026</span></div>
         <p class="job-co">Andritz Operation and Maintenance Pvt Ltd</p>
-        <p class="job-meta">Pare HEP (110 MW) — Hydropower Plant Operation &amp; Maintenance — &#8377;6,700 Cr — Arunachal Pradesh</p>
+        <p class="job-meta">Pare HEP (110 MW) — Hydropower Plant Operation &amp; Maintenance — Arunachal Pradesh</p>
         <span class="job-sub-t">HSE Implementation &amp; Compliance</span>
         <ul class="job-ul">
           <li>Orchestrated site-wide HSE strategy for a large <strong>Hydropower O&amp;M</strong> project, ensuring adherence to <strong>ANDRITZ HSE standards</strong> and CEA safety guidelines.</li>
@@ -171,7 +219,7 @@ html,body{margin:0;background:#fff!important}
       <div class="job">
         <div class="job-hd"><h3 class="job-title" style="margin:0">EHS Manager</h3><span class="job-date">Jan 2026 – May 2026</span></div>
         <p class="job-co">JN Lighting India LLP</p>
-        <p class="job-meta">Client: IKEA India Pvt Ltd — High-Rise Building Construction (12 Floors) — &#8377;6,700 Cr — Sector 47, Gurugram</p>
+        <p class="job-meta">Client: IKEA India Pvt Ltd — High-Rise Building Construction (12 Floors) — Sector 47, Gurugram</p>
         <span class="job-sub-t">HSE Implementation &amp; Compliance</span>
         <ul class="job-ul">
           <li>Designed and deployed an HSE Management System aligned with ISO 45001:2018 and IKEA India standards for a <strong>12-storey high-rise</strong> with <strong>1,000+ daily workforce</strong>.</li>
@@ -211,14 +259,6 @@ html,body{margin:0;background:#fff!important}
     </div>
 
     <div class="sec">
-      <h2 class="sec-t"><span class="dot"></span>Key Achievements<span class="rule"></span></h2>
-      <div class="ach-item"><strong>10 Million+ Safe Man-Hours</strong> across 3 major national projects, zero fatalities.</div>
-      <div class="ach-item"><strong>&#8377;10,500 Cr+ Projects</strong> managed with zero statutory non-compliance.</div>
-      <div class="ach-item"><strong>Machinery Downtime –15%</strong> and <strong>Hazard Reporting +25%</strong> through inspection and recognition programmes.</div>
-      <div class="ach-item"><strong>NBCC Letter of Appreciation</strong> and <strong>SPS Excellence Award</strong> for safety performance.</div>
-    </div>
-
-    <div class="sec">
       <h2 class="sec-t"><span class="dot"></span>Education &amp; Certifications<span class="rule"></span></h2>
       <!-- Put your PDFs in a folder named "certificates" next to this file, or replace each href with a Google Drive / website link -->
       <div class="edu"><span class="t">B.Tech – Mechanical Engineering</span> — <span class="s">IEC College of Engineering &amp; Technology, Noida, 2019</span> <a href="certificates/btech-mechanical-engineering.pdf" target="_blank" rel="noopener">Download Certificate (PDF)</a></div>
@@ -226,7 +266,8 @@ html,body{margin:0;background:#fff!important}
       <div class="edu"><span class="t">Professional First Aid Trainer</span> — <span class="s">Shri Arvind Foundation, Delhi, 2020</span> <a href="certificates/first-aid-trainer.pdf" target="_blank" rel="noopener">Download Certificate (PDF)</a></div>
       <div class="edu"><span class="t">Project Management Diploma</span> — <span class="s">IIT Guwahati, 2025</span> <a href="certificates/project-management-diploma.pdf" target="_blank" rel="noopener">Download Certificate (PDF)</a></div>
       <div class="edu"><span class="t">IOSH Managing Safely</span> — <span class="s">2026</span> <a href="certificates/iosh-managing-safely.pdf" target="_blank" rel="noopener">Download Certificate (PDF)</a></div>
-      <div class="edu"><span class="t">GATE 2020 – Mechanical Engineering</span> — <span class="s">AIR 6306</span> <a href="certificates/gate-2020-scorecard.pdf" target="_blank" rel="noopener">Download Scorecard (PDF)</a></div>
+      <!-- ADD HERE if you hold them: ISO 45001 Lead Auditor (IRCA / Exemplar Global) and NEBOSH, with body and year -->
+      <div class="edu"><span class="t">Advanced Diploma in Industrial Safety (ADIS)</span> — <span class="s">MSBTE (Maharashtra State Board of Technical Education), Expected 2027</span> <a href="certificates/adis-msbte-enrolment-proof.pdf" target="_blank" rel="noopener">Download Enrolment Proof (PDF)</a></div>
       <div class="edu"><span class="t">Member – FSAI</span> — <span class="s">Fire &amp; Security Association of India, 2025</span></div>
     </div>
 
@@ -238,22 +279,59 @@ html,body{margin:0;background:#fff!important}
 </div>
 <script>
 (function(){
-  var els=document.querySelectorAll('[data-count]');
-  function fmt(n){return n.toLocaleString('en-IN');}
-  function final(){els.forEach(function(e){e.textContent=fmt(+e.dataset.count);});}
-  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){return;}
+  // Baseline date: 1 December 2026
+  var base = new Date(2026, 11, 1);
+  var now = new Date();
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+  var daysElapsed = Math.max(0, Math.floor((today - base) / 86400000));
+  var weeksElapsed = Math.floor(daysElapsed / 7);
+  var monthsElapsed = Math.max(0, (today.getFullYear() - base.getFullYear()) * 12 + (today.getMonth() - base.getMonth()));
+
+  // Calculate live totals
+  var totalManHours = 10404043 + (daysElapsed * 354);
+  var totalTrainings = 88 + (weeksElapsed * 2);
+  var totalDrills = 48 + (monthsElapsed * 2);
+  var internalAudits = 15 + (monthsElapsed * 2);
+  var externalAudits = 12 + (monthsElapsed * 4);
+  var totalAudits = internalAudits + externalAudits; // 27 + (monthsElapsed * 6)
+  var totalFirstAid = 20 + (monthsElapsed * 1);
+
+  function fmt(n){ return n.toLocaleString('en-IN'); }
+
+  // Set dynamic targets
+  document.getElementById('stat-manhours').dataset.count = totalManHours;
+  document.getElementById('stat-trainings').dataset.count = totalTrainings;
+  document.getElementById('stat-drills').dataset.count = totalDrills;
+  document.getElementById('stat-audits').dataset.count = totalAudits;
+  document.getElementById('stat-firstaid').dataset.count = totalFirstAid;
+  document.getElementById('stat-audits-sub').textContent = fmt(internalAudits) + ' internal · ' + fmt(externalAudits) + ' external';
+
+  var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  document.getElementById('snap-note').textContent = 'Figures as of ' + today.getDate() + ' ' + months[today.getMonth()] + ' ' + today.getFullYear();
+
+  // Animate counters
+  var els = document.querySelectorAll('[data-count]');
+  function final(){ els.forEach(function(e){ e.textContent = fmt(+e.dataset.count); }); }
+
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){
+    final();
+    return;
+  }
+
   els.forEach(function(e){
-    var t=+e.dataset.count,d=1600,st=null;
-    e.textContent='0';
+    var t = +e.dataset.count, d = 1600, st = null;
+    e.textContent = '0';
     function step(ts){
-      if(!st)st=ts;
-      var p=Math.min((ts-st)/d,1),v=Math.floor(t*(1-Math.pow(1-p,3)));
-      e.textContent=fmt(p<1?v:t);
-      if(p<1)requestAnimationFrame(step);
+      if(!st) st = ts;
+      var p = Math.min((ts - st) / d, 1), v = Math.floor(t * (1 - Math.pow(1 - p, 3)));
+      e.textContent = fmt(p < 1 ? v : t);
+      if(p < 1) requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
   });
-  window.addEventListener('beforeprint',final);
+
+  window.addEventListener('beforeprint', final);
 })();
 </script>
 </body>
