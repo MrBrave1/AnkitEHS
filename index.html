@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ankit Verma | EHS Lead Auditor | EHS Manager</title>
 <meta name="description" content="Ankit Verma, EHS Lead Auditor and EHS Manager in Mumbai. ISO 45001, BOCW Act, Factories Act, OSH Code 2020, construction and hydropower safety.">
 <style>
@@ -90,14 +90,42 @@ html.js .rv.in{opacity:1;translate:0 0}
 .closing .btn.alt{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
 @keyframes pop{from{opacity:0;transform:scale(.9) translateY(10px)}}
 @media(max-width:600px){.proof{grid-template-columns:repeat(2,1fr)}.closing{border-radius:0}}
-@page{size:A4;margin:10mm 12mm}
+
+@media screen{
+html,body{min-height:100%;overflow-x:clip}
+body{font-size:clamp(14px,.86rem + .3vw,18px);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{min-width:0;width:min(100% - 24px,880px)}
+button{right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom))}
+}
+@media screen and (max-width:380px){
+h1{font-size:26px}.proof b{font-size:21px}.proof span{font-size:11px}.btn{width:100%;text-align:center}.nav a{padding:6px 11px;font-size:12px}h2{letter-spacing:1.5px}
+}
+@media screen and (max-height:480px) and (orientation:landscape){
+header{padding-top:20px;padding-bottom:16px}.proof{margin-top:12px}.nav{top:4px}button{padding:8px 14px}
+}
+@media screen and (min-width:1000px){
+main{width:min(100% - 48px,1040px)}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.skills li{margin:0}
+.proof{gap:14px}
+.ach{grid-template-columns:repeat(4,1fr)}
+}
+@media screen and (min-width:1600px){
+main{width:min(100% - 80px,1280px)}
+.xpgrid{grid-template-columns:repeat(3,1fr)}
+h1{font-size:54px}
+}
+@media screen and (min-width:2200px){
+main{width:min(100% - 120px,1700px)}
+}
+@page{size:A4;margin:9mm 11mm}
 @media print{
 *{background:none!important;color:#000!important;border-color:#000!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border-radius:0!important;animation:none!important;transition:none!important;text-shadow:none!important;filter:none!important}
 body{font:9.5pt/1.3 Arial,Helvetica,sans-serif}
 main{width:auto;max-width:none;margin:0;padding:0;overflow:visible;border:0}
 .proof,.cta,.closing,button,.files,header::before,header::after,h1::after,h3::before,h2::after,body::before,.nav,.bar,.job::before{display:none!important}
 .rv{opacity:1!important;translate:none!important}
-.xpgrid{display:block}
+.xpgrid,.skills{display:block}
 .xp,.job{padding:0;margin:0;border:0}
 .job>h3,.xp h3{margin:6px 0 1px}
 header{border-radius:0}
@@ -114,6 +142,26 @@ a{font-weight:400;text-decoration:none}
 .ach span[id^=stat-]{display:inline;font-size:inherit;font-weight:700}
 .skills li{list-style:disc;margin:1px 0;padding:0;border:0}
 h2,h3,h3+p{break-after:avoid}
+}
+@media print{
+html,body{background:#fff!important;color:#000!important;width:auto;min-height:0;overflow:visible;padding:0}
+body{font:9.3pt/1.28 Arial,Helvetica,sans-serif;orphans:3;widows:3;-webkit-text-size-adjust:none}
+main{display:block;width:auto!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;overflow:visible!important}
+header{display:block;margin:0 0 6px!important;padding:0 0 5px!important;border:0!important;border-bottom:1.5px solid #000!important}
+header p{margin:1px 0!important}
+h1{font-size:19pt;font-weight:700;margin:0 0 2px!important;line-height:1.15}
+h2{font-size:10.5pt;font-weight:700;text-transform:none;letter-spacing:0;margin:7px 0 3px!important;padding:0 0 2px!important;border:0!important;border-bottom:1px solid #000!important}
+h3{font-size:10pt;font-weight:700;margin:5px 0 0!important;padding:0!important;border:0!important}
+p,li{font-size:9.3pt;margin:.5px 0}
+ul,.ach,.skills{display:block!important;list-style:disc;margin:2px 0!important;padding:0 0 0 18px!important}
+li{display:list-item;border:0!important;padding:0!important;transform:none!important}
+li::marker{color:#000}
+strong,b{font-weight:700}
+a{color:#000!important;text-decoration:none!important;border:0!important;font-weight:400}
+.ach span[id^=stat-]{display:inline!important;font-size:inherit!important;font-weight:700;text-shadow:none!important}
+.job,.xp{display:block!important;break-inside:auto}
+.job>h3,.xp h3{break-after:avoid}
+.rv{opacity:1!important;translate:none!important;transform:none!important;visibility:visible!important}
 }
 </style>
 </head>
@@ -355,6 +403,12 @@ h2,h3,h3+p{break-after:avoid}
     c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
     c.style.setProperty('--my', (e.clientY - r.top) + 'px');
   }));
+})();
+
+(() => {
+  const original = document.title;
+  window.addEventListener('beforeprint', () => { document.title = 'Ankit Verma - EHS Lead Auditor - CV'; });
+  window.addEventListener('afterprint', () => { document.title = original; });
 })();
 </script>
 </body>
