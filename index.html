@@ -278,6 +278,20 @@ html.js .rv.in{opacity:1;translate:0 0}
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
+@media screen and (max-width:680px){
+  .nav{
+    flex-wrap:wrap;
+    justify-content:center;
+    overflow-x:visible;
+    border-radius:16px;
+    gap:4px;
+    padding:6px;
+  }
+  .nav a{
+    padding:5px 10px;
+    font-size:0.78rem;
+  }
+}
 @media screen and (max-width:600px){
   body{background:#fff}
   main{width:100%;margin:0;border:0;border-radius:0;box-shadow:none;padding-bottom:92px}
