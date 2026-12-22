@@ -14,14 +14,13 @@
   --soft:#f3f8fb;
   --line:#dbe7ee;
   --pad-x:clamp(14px, 4vw, 44px);
-  --zoom:0.8;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{
+  font-size:80%;
   -webkit-text-size-adjust:100%;
   scroll-behavior:smooth;
   scroll-padding-top:76px;
-  font-size:calc(16px * var(--zoom));
 }
 body{
   margin:0;
@@ -211,7 +210,7 @@ a:hover{color:var(--teal)}
 .job-desc{color:#3b4d5e;margin:4px 0 8px}
 .files a{display:inline-block;margin:2px 0}
 
-/* Floating Zoom + Print Controls */
+/* Floating Print Control */
 .fab-bar{
   position:fixed;
   right:calc(14px + env(safe-area-inset-right));
@@ -224,25 +223,6 @@ a:hover{color:var(--teal)}
   justify-content:flex-end;
   max-width:calc(100vw - 28px);
 }
-.zoom-ctl{
-  display:inline-flex;
-  align-items:center;
-  background:rgba(255,255,255,.95);
-  border:1px solid var(--line);
-  border-radius:30px;
-  padding:4px;
-  box-shadow:0 8px 22px rgba(47,111,181,.18);
-  -webkit-backdrop-filter:blur(8px);
-  backdrop-filter:blur(8px);
-}
-.zoom-ctl button{
-  border:0;background:transparent;color:#163f6b;
-  font-weight:700;font-size:13px;
-  padding:6px 10px;border-radius:20px;cursor:pointer;
-  transition:background .2s,color .2s;
-}
-.zoom-ctl button:hover{background:#eef6fb;color:var(--teal)}
-.zoom-ctl span{font-size:12px;font-weight:700;color:#4a6277;padding:0 4px;min-width:40px;text-align:center}
 
 button.print-fab{
   border:0;border-radius:30px;padding:11px 20px;
@@ -303,7 +283,6 @@ html.js .rv.in{opacity:1;translate:0 0}
 @media screen and (max-width:380px){
   .cta .btn{width:100%;flex:1 1 100%}
   .nav a{padding:6px 10px;font-size:0.76rem}
-  .zoom-ctl button{padding:5px 8px}
   button.print-fab{padding:10px 14px;font-size:12.5px}
 }
 @media screen and (min-width:1440px){
@@ -430,12 +409,6 @@ html.js .rv.in{opacity:1;translate:0 0}
 </head>
 <body>
 <div class="fab-bar" aria-label="Page controls">
-  <div class="zoom-ctl" role="group" aria-label="Zoom controls">
-    <button type="button" id="z-out" title="Zoom out" aria-label="Zoom out">A−</button>
-    <span id="z-val" aria-live="polite">80%</span>
-    <button type="button" id="z-in" title="Zoom in" aria-label="Zoom in">A+</button>
-    <button type="button" id="z-rst" title="Reset zoom" aria-label="Reset zoom">↺</button>
-  </div>
   <button type="button" class="print-fab" onclick="window.print()">Print / Save as PDF</button>
 </div>
 <div class="bar" aria-hidden="true"><i></i></div>
@@ -724,21 +697,6 @@ html.js .rv.in{opacity:1;translate:0 0}
     c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
     c.style.setProperty('--my', (e.clientY - r.top) + 'px');
   }));
-})();
-
-(() => {
-  const defaultZoom = 0.8;
-  let zoom = defaultZoom;
-  const minZ = 0.6, maxZ = 1.5, stepZ = 0.1;
-  const zVal = document.getElementById('z-val');
-  const applyZoom = () => {
-    zoom = Math.round(Math.min(maxZ, Math.max(minZ, zoom)) * 10) / 10;
-    document.documentElement.style.setProperty('--zoom', zoom);
-    if (zVal) zVal.textContent = Math.round(zoom * 100) + '%';
-  };
-  document.getElementById('z-in')?.addEventListener('click', () => { zoom += stepZ; applyZoom(); });
-  document.getElementById('z-out')?.addEventListener('click', () => { zoom -= stepZ; applyZoom(); });
-  document.getElementById('z-rst')?.addEventListener('click', () => { zoom = defaultZoom; applyZoom(); });
 })();
 
 (() => {
