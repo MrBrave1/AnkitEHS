@@ -146,6 +146,45 @@ header::after{background:radial-gradient(circle,rgba(167,243,208,.4),transparent
 header .proof div{background:#fff;border-color:#fff;box-shadow:0 10px 26px rgba(0,0,0,.22)}
 header .proof b{color:#1d4ed8}
 header .proof span{color:#475569}
+
+@media screen and (max-width:600px){
+html,body{width:100%;max-width:100%}
+main{width:100%!important;max-width:100%!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding-left:16px!important;padding-right:16px!important;--pad-x:16px}
+header{margin-left:-16px!important;margin-right:-16px!important;padding-left:16px!important;padding-right:16px!important;border-radius:0!important}
+.closing{margin-left:-16px!important;margin-right:-16px!important;padding-left:16px!important;padding-right:16px!important}
+.cta{align-items:stretch}
+.cta .btn{flex:1 1 100%!important;white-space:nowrap;min-height:46px}
+.proof{grid-template-columns:repeat(2,minmax(0,1fr))}
+.nav{margin-left:0!important;margin-right:0!important}
+.job{margin-left:4px!important;padding-left:18px!important}
+.ach,.skills,.xpgrid{grid-template-columns:minmax(0,1fr)}
+.ach{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ach li.wide,.ach li:nth-child(-n+2){grid-column:1/-1}
+}
+
+.ripple{position:absolute!important;inset:0;width:100%;height:100%;z-index:0!important;pointer-events:none;display:block}
+@media screen{body{padding-bottom:98px}}
+.nav{position:fixed!important;top:auto!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;margin:0!important;width:auto!important;max-width:calc(100vw - 12px);display:flex!important;flex-wrap:nowrap!important;align-items:center;justify-content:center!important;gap:4px;padding:7px 8px!important;overflow:visible!important;border-radius:28px!important;z-index:60;background:rgba(255,255,255,.8)!important;-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border:1px solid rgba(255,255,255,.95)!important;box-shadow:0 18px 44px rgba(30,58,138,.3),0 0 0 1px rgba(37,99,235,.16)!important}
+.nav .brand{display:none!important}
+.nav a,.nav .dk-print{position:relative;flex:none;width:42px;height:42px;padding:0!important;display:grid!important;place-items:center;border:0!important;border-radius:50%!important;color:#475569;background:transparent;cursor:pointer;font:inherit;transition:transform .28s cubic-bezier(.3,1.7,.5,1),background .25s,color .25s,box-shadow .25s}
+.nav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nav a span,.nav .dk-print span{position:absolute;bottom:calc(100% + 14px);left:50%;transform:translate(-50%,6px) scale(.9);padding:5px 11px;border-radius:20px;white-space:nowrap;font-size:12px;font-weight:700;color:#fff;background:linear-gradient(120deg,#1e3a8a,#0891b2);box-shadow:0 8px 18px rgba(30,58,138,.3);opacity:0;pointer-events:none;transition:opacity .22s,transform .22s}
+.nav a:first-child span{left:0;transform:translate(0,6px) scale(.9)}
+.nav .dk-print span{left:auto;right:0;transform:translate(0,6px) scale(.9)}
+.nav a:hover,.nav a:focus-visible,.nav .dk-print:hover{transform:translateY(-6px) scale(1.16);color:#2563eb;background:#e8f1ff}
+.nav a:hover span,.nav a.on span,.nav .dk-print:hover span{opacity:1;transform:translate(-50%,0) scale(1)}
+.nav a:first-child:hover span,.nav a:first-child.on span{transform:translate(0,0) scale(1)}
+.nav .dk-print:hover span{transform:translate(0,0) scale(1)}
+.nav a.on{color:#fff!important;background:linear-gradient(135deg,#2563eb,#06b6d4 60%,#10b981)!important;box-shadow:0 10px 20px rgba(8,145,178,.45);transform:translateY(-6px) scale(1.12)}
+.nav .dk-print{margin-left:8px;color:#fff;background:linear-gradient(135deg,#1e3a8a,#4f46e5)}
+.nav .dk-print::before{content:"";position:absolute;left:-7px;top:9px;bottom:9px;width:1px;background:#cbd5e1}
+.nav .dk-print:hover{color:#fff;background:linear-gradient(135deg,#4f46e5,#2563eb)}
+@media screen and (max-width:430px){.nav{gap:2px;padding:6px!important}.nav a,.nav .dk-print{width:36px;height:36px}.nav svg{width:19px;height:19px}.nav .dk-print{margin-left:6px}}
+@media print{.ripple,.nav{display:none!important}}
+
+.nav .dk-print{position:relative!important;right:auto!important;bottom:auto!important;left:auto!important;top:auto!important;box-shadow:0 6px 14px rgba(79,70,229,.35)!important;z-index:1}
+
+.nav:hover a.on:not(:hover) span{opacity:0!important}
 @page{size:A4;margin:7mm 10mm}
 @media print{
 *{background:none!important;color:#000!important;border-color:#000!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border-radius:0!important;animation:none!important;transition:none!important;text-shadow:none!important;filter:none!important}
@@ -207,10 +246,9 @@ h3{margin:4px 0 0!important}
 </style>
 </head>
 <body>
-<button onclick="window.print()">Print / Save as PDF</button>
 <div class="bar" aria-hidden="true"><i></i></div>
 <main>
-<header id="top">
+<header id="top"><canvas class="ripple" aria-hidden="true"></canvas>
 <h1>Ankit Verma</h1>
 <p><strong>EHS Lead Auditor | EHS Manager | Construction and Hydropower Safety</strong></p>
 <p>Mumbai, Maharashtra | +91-7976544885 | <a href="mailto:mechanicalankitv@gmail.com">mechanicalankitv@gmail.com</a> | Open to relocation</p>
@@ -218,7 +256,7 @@ h3{margin:4px 0 0!important}
 <div class="proof"><div><b>0</b><span>fatalities</span></div><div><b>7+</b><span>years in EHS</span></div><div><b>1,000+</b><span>workforce led</span></div><div><b>10M+</b><span>safe man-hours</span></div></div>
 <div class="cta"><a class="btn" href="mailto:mechanicalankitv@gmail.com">Email Ankit</a><a class="btn alt" href="tel:+917976544885">Call +91-7976544885</a><a class="btn alt" href="https://www.linkedin.com/in/mrbravesays/">LinkedIn</a></div>
 </header>
-<nav class="nav" aria-label="Sections"><a class="brand" href="#top">Ankit Verma</a><a href="#sum">Summary</a><a href="#ach">Highlights</a><a href="#skills">Skills</a><a href="#xp">Expertise</a><a href="#work">Experience</a><a href="#edu">Education</a><a href="#cert">Certifications</a></nav>
+<nav class="nav" aria-label="Sections"><a href="#sum"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Summary</span></a><a href="#ach"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span>Highlights</span></a><a href="#skills"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span>Skills</span></a><a href="#xp"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg><span>Expertise</span></a><a href="#work"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18"/></svg><span>Experience</span></a><a href="#edu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg><span>Education</span></a><a href="#cert"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg><span>Certifications</span></a><button type="button" class="dk-print" onclick="window.print()" aria-label="Print or save as PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="7"/><path d="M6 17H4a2 2 0 01-2-2v-4a2 2 0 012-2h16a2 2 0 012 2v4a2 2 0 01-2 2h-2"/></svg><span>Save PDF</span></button></nav>
 
 <h2 id="sum">Professional Summary</h2>
 <p><strong>EHS Lead Auditor</strong> and Mechanical Engineer with <strong>7+ years</strong> in Environment, Health and Safety (EHS/HSE) across bridge, high-rise, housing and hydropower projects. Combines ISO 45001:2018 auditing and Indian statutory compliance with hands-on site leadership of workforces of <strong>1,000+</strong>. Uses <strong>Power BI</strong> and <strong>Power Automate</strong> to turn audit and observation data into dashboards and corrective actions.</p>
@@ -254,6 +292,8 @@ h3{margin:4px 0 0!important}
 <ul>
 <li>Launching gantry erection and dismantling, segment launching and precast segment shifting under approved lift plans, rigging calculations and exclusion zones.</li>
 </ul>
+</div>
+<div class="xp">
 <h3>Fire Safety: High-Rise Buildings</h3>
 <ul>
 <li>National Building Code of India (Part 4, Fire and Life Safety); hot work permits, firefighting provisions, evacuation routes and drills.</li>
@@ -461,6 +501,59 @@ h3{margin:4px 0 0!important}
     const on = nav.querySelector('a.on');
     if (on) nav.scrollTo({ left: on.offsetLeft - nav.clientWidth / 2 + on.offsetWidth / 2, behavior: 'smooth' });
   }).observe(nav, { subtree: true, attributes: true, attributeFilter: ['class'] });
+})();
+
+(() => {
+  const hd = document.getElementById('top'), cv = hd && hd.querySelector('.ripple');
+  if (!cv || !cv.getContext) return;
+  const ctx = cv.getContext('2d');
+  const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W = 0, H = 0, rings = [], run = true, spawn = 0, lastMove = 0;
+  const fit = () => {
+    const d = Math.min(window.devicePixelRatio || 1, 2);
+    W = hd.clientWidth; H = hd.clientHeight;
+    cv.width = W * d; cv.height = H * d;
+    cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+  };
+  fit();
+  addEventListener('resize', fit);
+  const add = (x, y, big) => rings.push({ x, y, r: 0, a: big ? 0.85 : 0.6 });
+  hd.addEventListener('pointermove', e => {
+    const t = performance.now();
+    if (t - lastMove < 120) return;
+    lastMove = t;
+    const b = hd.getBoundingClientRect();
+    add(e.clientX - b.left, e.clientY - b.top, false);
+  });
+  hd.addEventListener('pointerdown', e => {
+    const b = hd.getBoundingClientRect();
+    add(e.clientX - b.left, e.clientY - b.top, true);
+  });
+  const draw = t => {
+    ctx.clearRect(0, 0, W, H);
+    if (t - spawn > 1500) { spawn = t; add(Math.random() * W, Math.random() * H, true); }
+    rings = rings.filter(g => g.a > 0.012);
+    rings.forEach(g => {
+      g.r += 1.2 + g.r * 0.01;
+      g.a *= 0.986;
+      for (let k = 0; k < 3; k++) {
+        const r = g.r - k * 13;
+        if (r <= 0) continue;
+        ctx.beginPath();
+        ctx.arc(g.x, g.y, r, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(255,255,255,' + (g.a * (1 - k * 0.28)).toFixed(3) + ')';
+        ctx.lineWidth = 2.2 - k * 0.6;
+        ctx.stroke();
+      }
+    });
+  };
+  const loop = t => { if (run) { draw(t); requestAnimationFrame(loop); } };
+  if (still) { [[0.25, 0.4], [0.7, 0.6]].forEach(p => { rings.push({ x: W * p[0], y: H * p[1], r: 90, a: 0.3 }); }); draw(0); return; }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => { const was = run; run = e.isIntersecting; if (run && !was) requestAnimationFrame(loop); }).observe(hd);
+  }
+  requestAnimationFrame(loop);
 })();
 </script>
 </body>
