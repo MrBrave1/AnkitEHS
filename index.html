@@ -2,468 +2,243 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ankit Verma | EHS Lead Auditor | EHS Manager</title>
 <meta name="description" content="Ankit Verma, EHS Lead Auditor and EHS Manager in Mumbai. ISO 45001, BOCW Act, Factories Act, OSH Code 2020, construction and hydropower safety.">
 <style>
-:root{
-  --blue:#2f6fb5;
-  --teal:#1f9d8a;
-  --green:#3aa981;
-  --ink:#2b3a4a;
-  --soft:#f3f8fb;
-  --line:#dbe7ee;
-  --pad-x:clamp(14px, 4vw, 44px);
-}
-*,*::before,*::after{box-sizing:border-box}
-html{
-  font-size:80%;
-  -webkit-text-size-adjust:100%;
-  scroll-behavior:smooth;
-  scroll-padding-top:76px;
-}
-body{
-  margin:0;
-  color:var(--ink);
-  font-family:"Segoe UI",Roboto,Arial,Helvetica,sans-serif;
-  font-size:clamp(0.875rem, 0.85rem + 0.25vw, 1rem);
-  line-height:1.62;
-  background:#f4f7fa;
-  overflow-wrap:break-word;
-  word-wrap:break-word;
-  overflow-x:clip;
-  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-}
+:root{--blue:#2563eb;--teal:#0891b2;--green:#10b981;--ink:#2b3a4a;--soft:#f3f8fb;--line:#dbe7ee}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;color:var(--ink);font:15px/1.65 "Segoe UI",Roboto,Arial,Helvetica,sans-serif;background:#fff;overflow-wrap:break-word}
 .bar{position:fixed;left:0;top:0;right:0;height:4px;z-index:20}
 .bar i{display:block;height:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),var(--teal),var(--green))}
-
-main{
-  width:min(100% - 20px, 1120px);
-  margin:20px auto 68px;
-  padding:0 var(--pad-x) 44px;
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:20px;
-  box-shadow:0 18px 50px rgba(47,111,181,.09);
-  min-width:0;
-}
-
-header{
-  margin:0 calc(-1 * var(--pad-x)) 0;
-  padding:clamp(24px, 5vw, 46px) var(--pad-x) clamp(22px, 4vw, 36px);
-  position:relative;
-  overflow:hidden;
-  border-radius:19px 19px 0 0;
-  background:linear-gradient(115deg,#e3f0fc,#e4f7ef,#dcecfb,#e4f7ef);
-  background-size:300% 300%;
-  animation:flow 16s ease-in-out infinite;
-  border-bottom:3px solid var(--teal);
-}
+main{width:calc(100% - 24px);max-width:880px;margin:18px auto 56px;padding:0 clamp(14px,4vw,42px) 36px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 50px rgba(37,99,235,.1)}
+header{margin:0 calc(-1*clamp(14px,4vw,42px)) 0;padding:44px clamp(14px,4vw,42px) 34px;position:relative;overflow:hidden;border-radius:19px 19px 0 0;background:linear-gradient(115deg,#1e3a8a,#2563eb,#0891b2,#10b981);background-size:300% 300%;animation:flow 16s ease-in-out infinite;border-bottom:3px solid var(--teal)}
 header::before,header::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
-header::before{width:260px;height:260px;right:-70px;top:-90px;background:radial-gradient(circle,rgba(47,111,181,.22),transparent 70%);animation:float 9s ease-in-out infinite}
-header::after{width:220px;height:220px;left:30%;bottom:-120px;background:radial-gradient(circle,rgba(58,169,129,.26),transparent 70%);animation:float 11s ease-in-out infinite reverse}
+header::before{width:260px;height:260px;right:-70px;top:-90px;background:radial-gradient(circle,rgba(37,99,235,.22),transparent 70%);animation:float 9s ease-in-out infinite}
+header::after{width:220px;height:220px;left:30%;bottom:-120px;background:radial-gradient(circle,rgba(16,185,129,.26),transparent 70%);animation:float 11s ease-in-out infinite reverse}
 header>*{position:relative;z-index:1}
-
-h1{margin:0 0 6px;font-size:clamp(1.75rem, 5vw, 2.85rem);letter-spacing:.4px;color:#163f6b;line-height:1.1}
+h1{margin:0 0 6px;font-size:clamp(30px,7vw,46px);letter-spacing:.5px;color:#163f6b;line-height:1.1}
 h1::after{content:"";display:block;height:4px;width:90px;margin-top:10px;border-radius:4px;background:linear-gradient(90deg,var(--blue),var(--green));animation:grow 1.2s .3s ease both}
-header p{margin:3px 0;color:var(--ink);font-size:clamp(0.84rem, 1.15vw, 0.98rem);overflow-wrap:anywhere}
-header strong{color:#16756a}
+header p{margin:3px 0;color:var(--ink)}
+header strong{color:#0e7490}
 header a{color:#163f6b;text-decoration:underline}
-
-.proof{
-  display:grid;
-  grid-template-columns:repeat(auto-fit, minmax(min(100%, 135px), 1fr));
-  gap:clamp(8px, 1.5vw, 14px);
-  margin:20px 0 6px;
-}
-.proof div{
-  padding:clamp(10px, 1.5vw, 14px) 10px;
-  text-align:center;
-  border-radius:14px;
-  background:rgba(255,255,255,.78);
-  border:1px solid rgba(255,255,255,.95);
-  box-shadow:0 6px 18px rgba(47,111,181,.08);
-  animation:pop .6s both;
-  min-width:0;
-}
-.proof div:nth-child(2){animation-delay:.08s}
-.proof div:nth-child(3){animation-delay:.16s}
-.proof div:nth-child(4){animation-delay:.24s}
-.proof b{display:block;font-size:clamp(1.25rem, 3vw, 1.85rem);line-height:1.1;color:var(--teal)}
-.proof span{display:block;font-size:clamp(0.7rem, 1vw, 0.8rem);color:#4a6277;margin-top:2px}
-
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 2px}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;
-  padding:10px 18px;border-radius:30px;font-weight:700;font-size:0.875rem;
-  color:#fff;border:0;
-  background:linear-gradient(120deg,var(--blue),var(--teal));
-  box-shadow:0 8px 20px rgba(31,157,138,.28);
-  transition:transform .2s,box-shadow .2s;
-  text-decoration:none;
-}
-.btn:hover{color:#fff;transform:translateY(-2px);box-shadow:0 12px 26px rgba(31,157,138,.38)}
-.btn.alt{background:#fff;color:#163f6b;box-shadow:inset 0 0 0 2px #b9d3e6}
-.btn.alt:hover{color:var(--teal);box-shadow:inset 0 0 0 2px var(--teal)}
-
-.nav{
-  position:sticky;top:8px;z-index:15;
-  display:flex;gap:6px;overflow-x:auto;
-  margin:16px 0 6px;padding:6px;
-  border-radius:40px;
-  background:rgba(255,255,255,.94);
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  border:1px solid var(--line);
-  box-shadow:0 6px 20px rgba(47,111,181,.09);
-  scrollbar-width:none;
-  max-width:100%;
-}
+.nav{position:sticky;top:8px;z-index:15;display:flex;gap:6px;overflow-x:auto;margin:14px 0 4px;padding:6px;border-radius:40px;background:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);box-shadow:0 6px 20px rgba(37,99,235,.1);scrollbar-width:none}
 .nav::-webkit-scrollbar{display:none}
-.nav a{
-  flex:none;padding:7px 14px;border-radius:30px;
-  font-size:0.82rem;font-weight:600;color:#3d5870;
-  text-decoration:none;border:0;transition:background .25s,color .25s;
-}
+.nav a{flex:none;padding:6px 14px;border-radius:30px;font-size:13px;font-weight:600;color:#3d5870;text-decoration:none;border:0;transition:background .25s,color .25s}
 .nav a:hover{background:#eef6fb;color:var(--blue)}
 .nav a.on{background:linear-gradient(120deg,var(--blue),var(--teal));color:#fff}
-
-.sec{margin:0}
-h2{
-  font-size:clamp(0.85rem, 1.2vw, 0.95rem);
-  text-transform:uppercase;
-  letter-spacing:2px;
-  color:#163f6b;
-  margin:30px 0 14px;
-  padding:4px 0 10px;
-  border-bottom:1px solid var(--line);
-  position:relative;
-}
+h2{font-size:14.5px;text-transform:uppercase;letter-spacing:2.5px;color:#163f6b;margin:34px 0 14px;padding:4px 0 10px;border-bottom:1px solid var(--line);position:relative}
 h2::after{content:"";position:absolute;left:0;bottom:-1px;width:72px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--blue),var(--green))}
-h3{font-size:clamp(0.95rem, 1.3vw, 1.05rem);color:#163f6b;margin:18px 0 2px}
+h3{font-size:16px;color:#163f6b;margin:20px 0 2px}
 h3::before{content:"";display:inline-block;width:9px;height:9px;margin-right:9px;border-radius:2px;transform:rotate(45deg);background:linear-gradient(135deg,var(--blue),var(--green))}
-p{margin:5px 0}
+p{margin:4px 0}
 ul{margin:6px 0;padding-left:20px}
 li{margin:4px 0}
 li::marker{color:var(--teal)}
 strong{color:#16324f}
-a{color:var(--blue);font-weight:600;text-decoration:none;border-bottom:1px dotted rgba(47,111,181,.5)}
+a{color:var(--blue);font-weight:600;text-decoration:none;border-bottom:1px dotted rgba(37,99,235,.5)}
 a:hover{color:var(--teal)}
-
-.ach{
-  list-style:none;
-  padding:0;
-  display:grid;
-  grid-template-columns:repeat(auto-fit, minmax(min(100%, 190px), 1fr));
-  gap:12px;
-}
-.ach li,.xp{
-  position:relative;
-  background:radial-gradient(200px circle at var(--mx,-100px) var(--my,-100px),rgba(58,169,129,.16),transparent 70%),var(--soft);
-  border:1px solid var(--line);
-  border-radius:16px;
-  transition:transform .3s,box-shadow .3s,border-color .3s;
-  min-width:0;
-}
-.ach li{margin:0;padding:15px 17px}
-.ach li.wide{
-  grid-column:1 / -1;
-  background:radial-gradient(260px circle at var(--mx,-100px) var(--my,-100px),rgba(47,111,181,.16),transparent 70%),linear-gradient(120deg,#eaf3fb,#e6f6f1);
-}
-.ach li:hover,.xp:hover{transform:translateY(-3px);border-color:var(--teal);box-shadow:0 12px 26px rgba(31,157,138,.14)}
-.ach span[id^=stat-]{display:block;font-size:clamp(1.45rem, 2.8vw, 1.9rem);font-weight:800;color:var(--teal);line-height:1.2;font-variant-numeric:tabular-nums}
-.ach span#stat-internal,.ach span#stat-external{display:inline;font-size:inherit}
-
-.skills{
-  list-style:none;
-  padding:0;
-  display:grid;
-  grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-  gap:10px;
-}
-.skills li{
-  padding:12px 15px;
-  margin:0;
-  border-radius:12px;
-  border-left:4px solid var(--blue);
-  background:#f3f7fc;
-  transition:transform .25s;
-  min-width:0;
-}
+.ach{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.ach li,.xp{position:relative;background:radial-gradient(200px circle at var(--mx,-100px) var(--my,-100px),rgba(16,185,129,.18),transparent 70%),var(--soft);border:1px solid var(--line);border-radius:16px;transition:transform .3s,box-shadow .3s,border-color .3s}
+.ach li{margin:0;padding:16px 18px}
+.ach li:nth-child(-n+2){grid-column:1/-1;background:radial-gradient(260px circle at var(--mx,-100px) var(--my,-100px),rgba(37,99,235,.18),transparent 70%),linear-gradient(120deg,#e0ecff,#d9f7f3)}
+.ach li:hover,.xp:hover{transform:translateY(-4px);border-color:var(--teal);box-shadow:0 12px 28px rgba(8,145,178,.16)}
+.ach span[id^=stat-]{display:block;font-size:30px;font-weight:800;color:var(--teal);line-height:1.2;font-variant-numeric:tabular-nums}
+.ach span[id=stat-internal],.ach span[id=stat-external]{display:inline;font-size:inherit}
+.skills{list-style:none;padding:0}
+.skills li{padding:10px 14px;margin:0 0 8px;border-radius:12px;border-left:4px solid var(--blue);background:#f3f7fc;transition:transform .25s}
 .skills li:nth-child(even){border-left-color:var(--green);background:#f1faf6}
-.skills li:hover{transform:translateX(4px)}
-
-.xpgrid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit, minmax(min(100%, 250px), 1fr));
-  gap:12px;
-}
-.xp{padding:15px 17px}
+.skills li:hover{transform:translateX(5px)}
+.xpgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.xp{padding:14px 16px}
 .xp h3{margin-top:0}
 .xp ul{padding-left:18px}
-
-.job{position:relative;margin:0 0 18px 10px;padding:0 0 14px 26px}
-.job::before{content:"";position:absolute;left:0;top:10px;bottom:-10px;width:2px;background:linear-gradient(var(--blue),var(--green));opacity:.55}
+.job{position:relative;margin:0 0 14px 10px;padding:0 0 12px 28px}
+.job::before{content:"";position:absolute;left:0;top:10px;bottom:-8px;width:2px;background:linear-gradient(var(--blue),var(--green));opacity:.55}
 .job:last-child::before{bottom:12px}
 .job>h3{margin:0 0 2px}
-.job>h3::before{position:absolute;left:-6px;top:6px;margin:0;width:14px;height:14px;border-radius:50%;transform:none;box-shadow:0 0 0 4px #fff,0 0 0 6px rgba(31,157,138,.35);animation:pulse 2.6s ease-in-out infinite}
-.job-meta{font-weight:600;color:#16756a;font-size:0.92rem;margin:2px 0 4px}
-.job-desc{color:#3b4d5e;margin:4px 0 8px}
+.job>h3::before{position:absolute;left:-6px;top:6px;margin:0;width:14px;height:14px;border-radius:50%;transform:none;box-shadow:0 0 0 4px #fff,0 0 0 6px rgba(8,145,178,.35);animation:pulse 2.6s ease-in-out infinite}
 .files a{display:inline-block;margin:2px 0}
+button{position:fixed;right:16px;bottom:16px;z-index:19;border:0;border-radius:30px;padding:12px 22px;font-weight:700;color:#fff;cursor:pointer;background:linear-gradient(120deg,var(--blue),var(--teal));box-shadow:0 8px 22px rgba(37,99,235,.35);transition:transform .2s}
+button:hover{transform:translateY(-2px)}
+html.js .rv{opacity:0;translate:0 24px;transition:opacity .7s ease,translate .7s ease}
+html.js .rv.in{opacity:1;translate:0 0}
+@keyframes flow{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(22px)}}
+@keyframes grow{from{width:0}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px #fff,0 0 0 6px rgba(8,145,178,.3)}50%{box-shadow:0 0 0 4px #fff,0 0 0 10px rgba(8,145,178,.12)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){body{font-size:14px}main{width:100%;margin:0;border:0;border-radius:0;box-shadow:none}header{border-radius:0}.ach{grid-template-columns:repeat(2,1fr)}.files a{padding:4px 0}.job{margin-left:6px;padding-left:22px}}
 
-/* Floating Print Control */
-.fab-bar{
-  position:fixed;
-  right:calc(14px + env(safe-area-inset-right));
-  bottom:calc(14px + env(safe-area-inset-bottom));
-  z-index:19;
-  display:flex;
-  align-items:center;
-  gap:8px;
-  flex-wrap:wrap;
-  justify-content:flex-end;
-  max-width:calc(100vw - 28px);
-}
-
-button.print-fab{
-  border:0;border-radius:30px;padding:11px 20px;
-  font-weight:700;font-size:13.5px;color:#fff;cursor:pointer;
-  background:linear-gradient(120deg,var(--blue),var(--teal));
-  box-shadow:0 8px 22px rgba(47,111,181,.35);
-  transition:transform .2s;
-}
-button.print-fab:hover{transform:translateY(-2px)}
-
-.closing{
-  margin:40px calc(-1 * var(--pad-x)) -44px;
-  padding:clamp(28px, 4vw, 38px) var(--pad-x);
-  color:#fff;text-align:center;
-  background:linear-gradient(120deg,#1d4b7c,#1f9d8a);
-  border-radius:0 0 19px 19px;
-}
-.closing h2{color:#fff;border:0;margin:0 0 6px;font-size:1.25rem;letter-spacing:.6px;text-transform:none}
+.proof{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 4px}
+.proof div{padding:12px 10px;text-align:center;border-radius:14px;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.9);box-shadow:0 6px 18px rgba(37,99,235,.1);animation:pop .6s both}
+.proof div:nth-child(2){animation-delay:.1s}.proof div:nth-child(3){animation-delay:.2s}.proof div:nth-child(4){animation-delay:.3s}
+.proof b{display:block;font-size:clamp(22px,5vw,30px);line-height:1.1;color:var(--teal)}
+.proof span{display:block;font-size:12px;color:#4a6277}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 2px}
+.btn{display:inline-block;padding:11px 20px;border-radius:30px;font-weight:700;color:#fff;border:0;background:linear-gradient(120deg,var(--blue),var(--teal));box-shadow:0 8px 20px rgba(8,145,178,.3);transition:transform .2s,box-shadow .2s}
+.btn:hover{color:#fff;transform:translateY(-3px);box-shadow:0 12px 26px rgba(8,145,178,.4)}
+.btn.alt{background:#fff;color:#163f6b;box-shadow:inset 0 0 0 2px #b9d3e6}
+.btn.alt:hover{color:var(--teal);box-shadow:inset 0 0 0 2px var(--teal)}
+.closing{margin:40px calc(-1*clamp(14px,4vw,42px)) -36px;padding:36px clamp(14px,4vw,42px);color:#fff;text-align:center;background:linear-gradient(120deg,#1e3a8a,#2563eb 50%,#0891b2);border-radius:0 0 19px 19px}
+.closing h2{color:#fff;border:0;margin:0 0 6px;font-size:20px;letter-spacing:1px;text-transform:none}
 .closing h2::after{display:none}
-.closing p{color:#eaf6ff;max-width:520px;margin:0 auto 10px}
+.closing p{color:#eaf6ff;max-width:520px;margin:0 auto 6px}
 .closing .cta{justify-content:center}
 .closing .btn{background:#fff;color:#1d4b7c;box-shadow:0 8px 20px rgba(0,0,0,.2)}
-.closing .btn.alt{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.75)}
+.closing .btn.alt{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+@keyframes pop{from{opacity:0;transform:scale(.9) translateY(10px)}}
+@media(max-width:600px){.proof{grid-template-columns:repeat(2,1fr)}.closing{border-radius:0}}
 
-html.js .rv{opacity:0;translate:0 18px;transition:opacity .65s ease,translate .65s ease}
-html.js .rv.in{opacity:1;translate:0 0}
-
-@keyframes flow{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(20px)}}
-@keyframes grow{from{width:0}}
-@keyframes pop{from{opacity:0;transform:scale(.94) translateY(8px)}}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 4px #fff,0 0 0 6px rgba(31,157,138,.3)}50%{box-shadow:0 0 0 4px #fff,0 0 0 10px rgba(31,157,138,.12)}}
-
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-
-@media screen and (max-width:680px){
-  .nav{
-    flex-wrap:wrap;
-    justify-content:center;
-    overflow-x:visible;
-    border-radius:16px;
-    gap:4px;
-    padding:6px;
-  }
-  .nav a{
-    padding:5px 10px;
-    font-size:0.78rem;
-  }
-}
-@media screen and (max-width:600px){
-  body{background:#fff}
-  main{width:100%;margin:0;border:0;border-radius:0;box-shadow:none;padding-bottom:92px}
-  header{border-radius:0}
-  .closing{border-radius:0;margin-bottom:-92px;padding-bottom:96px}
-  .cta .btn{flex:1 1 135px}
-  .job{margin-left:6px;padding-left:20px}
+@media screen{
+html,body{min-height:100%;overflow-x:clip}
+body{font-size:clamp(14px,.86rem + .3vw,18px);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{min-width:0;width:min(100% - 24px,880px)}
+button{right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom))}
 }
 @media screen and (max-width:380px){
-  .cta .btn{width:100%;flex:1 1 100%}
-  .nav a{padding:6px 10px;font-size:0.76rem}
-  button.print-fab{padding:10px 14px;font-size:12.5px}
+h1{font-size:26px}.proof b{font-size:21px}.proof span{font-size:11px}.btn{width:100%;text-align:center}.nav a{padding:6px 11px;font-size:12px}h2{letter-spacing:1.5px}
 }
-@media screen and (min-width:1440px){
-  main{width:min(100% - 80px, 1280px)}
+@media screen and (max-height:480px) and (orientation:landscape){
+header{padding-top:20px;padding-bottom:16px}.proof{margin-top:12px}.nav{top:4px}button{padding:8px 14px}
 }
+@media screen and (min-width:1000px){
+main{width:min(100% - 48px,1040px)}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.skills li{margin:0}
+.proof{gap:14px}
+.ach{grid-template-columns:repeat(4,1fr)}
+}
+@media screen and (min-width:1600px){
+main{width:min(100% - 80px,1280px)}
+.xpgrid{grid-template-columns:repeat(3,1fr)}
+h1{font-size:54px}
+}
+@media screen and (min-width:2200px){
+main{width:min(100% - 120px,1700px)}
+}
+.job-meta{font-weight:600;color:#0e7490;margin:2px 0 4px}
+.job-desc{color:#3b4d5e;margin:4px 0 8px}
+@media screen and (max-width:600px){.cta .btn{flex:1 1 135px;text-align:center}}
 
-/* =========================================================
-   100% ATS-FRIENDLY, SENSIBLE PAGE-BREAK PRINT / PDF LAYOUT
-   ========================================================= */
-@page{
-  size:A4 portrait;
-  margin:10mm 11mm;
+.nav{position:sticky;top:10px;z-index:30;flex-wrap:nowrap!important;overflow-x:auto!important;justify-content:flex-start;border-radius:40px!important;margin:16px 0 8px;transition:box-shadow .3s,background .3s}
+.nav a{white-space:nowrap}
+.nav .brand{display:none;font-weight:800;color:#1e3a8a;padding-right:10px;margin-right:2px;border-right:2px solid var(--line);border-radius:0}
+.nav.stuck{background:rgba(255,255,255,.96);box-shadow:0 14px 34px rgba(37,99,235,.22),0 0 0 1px rgba(8,145,178,.25)}
+.nav.stuck .brand{display:inline-flex}
+@media screen and (min-width:760px){.nav{justify-content:center}.nav.stuck{justify-content:flex-start}}
+@media screen and (max-width:600px){.nav{top:6px;margin-left:-4px;margin-right:-4px}.nav a{padding:7px 12px}}
+
+header h1{color:#fff}
+header p{color:#e0f2fe}
+header strong{color:#a7f3d0}
+header a:not(.btn){color:#fff}
+header .btn{text-decoration:none;border:0;background:#fff;color:#1e3a8a;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+header .btn:hover{color:#0e7490;transform:translateY(-3px)}
+header .btn.alt{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.75)}
+header .btn.alt:hover{background:#fff;color:#1e3a8a}
+.closing .btn{text-decoration:none;border:0}
+header h1::after{background:linear-gradient(90deg,#a7f3d0,#67e8f9)}
+header::before{background:radial-gradient(circle,rgba(103,232,249,.45),transparent 70%)!important}
+header::after{background:radial-gradient(circle,rgba(167,243,208,.4),transparent 70%)!important}
+
+header .proof div{background:#fff;border-color:#fff;box-shadow:0 10px 26px rgba(0,0,0,.22)}
+header .proof b{color:#1d4ed8}
+header .proof span{color:#475569}
+@page{size:A4;margin:7mm 10mm}
+@media print{
+*{background:none!important;color:#000!important;border-color:#000!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border-radius:0!important;animation:none!important;transition:none!important;text-shadow:none!important;filter:none!important}
+body{font:9.5pt/1.3 Arial,Helvetica,sans-serif}
+main{width:auto;max-width:none;margin:0;padding:0;overflow:visible;border:0}
+.proof,.cta,.closing,button,.files,header::before,header::after,h1::after,h3::before,h2::after,body::before,.nav,.bar,.job::before{display:none!important}
+.rv{opacity:1!important;translate:none!important}
+.xpgrid,.skills{display:block}
+.xp,.job{padding:0;margin:0;border:0}
+.job>h3,.xp h3{margin:6px 0 1px}
+header{border-radius:0}
+header{margin:0 0 4px;padding:0 0 4px;border-bottom:1.5px solid #000}
+h1{font-size:18pt}
+h2{font-size:10.5pt;margin:8px 0 3px;padding:0 0 1px;border:0;border-bottom:1px solid #000;letter-spacing:.5px}
+h3{font-size:10pt;margin:6px 0 1px;padding:0;border:0}
+p{margin:2px 0}
+ul{margin:2px 0;padding-left:16px}
+li{margin:1px 0;break-inside:avoid}
+a{font-weight:400;text-decoration:none}
+.ach{display:block;padding-left:16px;list-style:disc}
+.ach li{padding:0;margin:1px 0;border:0}
+.ach span[id^=stat-]{display:inline;font-size:inherit;font-weight:700}
+.skills li{list-style:disc;margin:1px 0;padding:0;border:0}
+h2,h3,h3+p{break-after:avoid}
 }
 @media print{
-  *{
-    background:none!important;
-    color:#000!important;
-    border-color:#000!important;
-    box-shadow:none!important;
-    border-radius:0!important;
-    animation:none!important;
-    transition:none!important;
-    text-shadow:none!important;
-    filter:none!important;
-    -webkit-backdrop-filter:none!important;
-    backdrop-filter:none!important;
-  }
-  html{
-    font-size:16px!important;
-  }
-  html,body{
-    background:#fff!important;
-    color:#000!important;
-    width:auto!important;
-    min-height:0!important;
-    overflow:visible!important;
-    padding:0!important;
-    margin:0!important;
-    font:9pt/1.28 Arial,Helvetica,sans-serif!important;
-    -webkit-text-size-adjust:none;
-    orphans:3;
-    widows:3;
-  }
-  main{
-    display:block!important;
-    width:auto!important;
-    max-width:none!important;
-    margin:0!important;
-    padding:0!important;
-    border:0!important;
-    overflow:visible!important;
-  }
-  .proof,.cta,.closing,.fab-bar,.files,.nav,.bar,
-  header::before,header::after,h1::after,h2::after,h3::before,.job::before{
-    display:none!important;
-  }
-  header{
-    display:block!important;
-    margin:0 0 6px!important;
-    padding:0 0 5px!important;
-    border:0!important;
-    border-bottom:1.5px solid #000!important;
-    break-inside:avoid;
-    page-break-inside:avoid;
-  }
-  header p{margin:1px 0!important;font-size:8.8pt!important}
-  h1{font-size:17.5pt!important;font-weight:700!important;margin:0 0 2px!important;line-height:1.15!important}
+html,body{background:#fff!important;color:#000!important;width:auto;min-height:0;overflow:visible;padding:0}
+body{font:8.8pt/1.2 Arial,Helvetica,sans-serif;orphans:3;widows:3;-webkit-text-size-adjust:none}
+main{display:block;width:auto!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;overflow:visible!important}
+header{display:block;margin:0 0 6px!important;padding:0 0 5px!important;border:0!important;border-bottom:1.5px solid #000!important}
+header p{margin:1px 0!important}
+h1{font-size:19pt;font-weight:700;margin:0 0 2px!important;line-height:1.15}
+h2{font-size:10.5pt;font-weight:700;text-transform:none;letter-spacing:0;margin:7px 0 3px!important;padding:0 0 2px!important;border:0!important;border-bottom:1px solid #000!important}
+h3{font-size:10pt;font-weight:700;margin:5px 0 0!important;padding:0!important;border:0!important}
+p,li{font-size:8.8pt;margin:.3px 0}
+ul,.ach,.skills{display:block!important;list-style:disc;margin:2px 0!important;padding:0 0 0 18px!important}
+li{display:list-item;border:0!important;padding:0!important;transform:none!important}
+li::marker{color:#000}
+strong,b{font-weight:700}
+a{color:#000!important;text-decoration:none!important;border:0!important;font-weight:400}
+.ach span[id^=stat-]{display:inline!important;font-size:inherit!important;font-weight:700;text-shadow:none!important}
+.job,.xp{display:block!important;break-inside:auto}
+.job>h3,.xp h3{break-after:avoid}
+.rv{opacity:1!important;translate:none!important;transform:none!important;visibility:visible!important}
+}
+@media print{
+.job-meta{font-weight:700!important;font-size:8.6pt!important;margin:0!important}
+.job-desc{margin:1px 0 2px!important;font-size:8.6pt!important}
+h2{margin:6px 0 2px!important}
+li li{display:inline!important;list-style:none!important}
+li li::after{content:"; "}
+li li:last-child::after{content:"."}
+li>ul{display:inline!important;padding:0!important;margin:0!important}
+.sec-keep{margin-bottom:0!important}
 
-  /* Keep headings attached to their following content */
-  h2{
-    font-size:10.2pt!important;font-weight:700!important;
-    text-transform:uppercase!important;letter-spacing:.4px!important;
-    margin:8px 0 3px!important;padding:0 0 1.5px!important;
-    border:0!important;border-bottom:1px solid #000!important;
-    break-after:avoid!important;
-    page-break-after:avoid!important;
-  }
-  h3{
-    font-size:9.5pt!important;font-weight:700!important;
-    margin:6px 0 1px!important;padding:0!important;
-    break-after:avoid!important;
-    page-break-after:avoid!important;
-  }
-  .job-meta,.job-desc,h3+p{
-    break-after:avoid!important;
-    page-break-after:avoid!important;
-  }
-  .job-meta{font-weight:700!important;font-size:8.7pt!important;margin:1px 0!important}
-  .job-desc{margin:1px 0 2px!important}
-
-  p,li{font-size:8.9pt!important;margin:.5px 0!important}
-  ul,.ach,.skills{
-    display:block!important;
-    list-style:disc!important;
-    margin:2px 0!important;
-    padding:0 0 0 16px!important;
-  }
-  .xpgrid{display:block!important}
-
-  /* Keep each role, expertise block, and compact section intact across page breaks */
-  .job,.xp,.sec-keep{
-    display:block!important;
-    padding:0!important;
-    margin:0 0 6px!important;
-    border:0!important;
-    break-inside:avoid!important;
-    page-break-inside:avoid!important;
-  }
-  .ach li,.skills li,li{
-    display:list-item!important;
-    border:0!important;
-    padding:0!important;
-    margin:1px 0!important;
-    transform:none!important;
-    break-inside:avoid!important;
-    page-break-inside:avoid!important;
-  }
-  li::marker{color:#000!important}
-  .ach span[id^=stat-]{display:inline!important;font-size:inherit!important;font-weight:700!important}
-  a{color:#000!important;text-decoration:none!important;border:0!important;font-weight:400!important}
-  .rv{opacity:1!important;translate:none!important;transform:none!important;visibility:visible!important}
+h3{margin:4px 0 0!important}
+.job,.xp{break-inside:auto!important}
 }
 </style>
 </head>
 <body>
-<div class="fab-bar" aria-label="Page controls">
-  <button type="button" class="print-fab" onclick="window.print()">Print / Save as PDF</button>
-</div>
+<button onclick="window.print()">Print / Save as PDF</button>
 <div class="bar" aria-hidden="true"><i></i></div>
 <main>
-<header>
+<header id="top">
 <h1>Ankit Verma</h1>
 <p><strong>EHS Lead Auditor | EHS Manager | Construction and Hydropower Safety</strong></p>
 <p>Mumbai, Maharashtra | +91-7976544885 | <a href="mailto:mechanicalankitv@gmail.com">mechanicalankitv@gmail.com</a> | Open to relocation</p>
 <p>LinkedIn: <a href="https://www.linkedin.com/in/mrbravesays/">linkedin.com/in/mrbravesays</a></p>
-<div class="proof">
-  <div><b>0</b><span>fatalities</span></div>
-  <div><b>7+</b><span>years in EHS</span></div>
-  <div><b>1,000+</b><span>workforce led</span></div>
-  <div><b>10M+</b><span>safe man-hours</span></div>
-</div>
-<div class="cta">
-  <a class="btn" href="mailto:mechanicalankitv@gmail.com">Email Ankit</a>
-  <a class="btn alt" href="tel:+917976544885">Call +91-7976544885</a>
-  <a class="btn alt" href="https://www.linkedin.com/in/mrbravesays/">LinkedIn</a>
-</div>
+<div class="proof"><div><b>0</b><span>fatalities</span></div><div><b>7+</b><span>years in EHS</span></div><div><b>1,000+</b><span>workforce led</span></div><div><b>10M+</b><span>safe man-hours</span></div></div>
+<div class="cta"><a class="btn" href="mailto:mechanicalankitv@gmail.com">Email Ankit</a><a class="btn alt" href="tel:+917976544885">Call +91-7976544885</a><a class="btn alt" href="https://www.linkedin.com/in/mrbravesays/">LinkedIn</a></div>
 </header>
-<nav class="nav" aria-label="Sections">
-  <a href="#sum">Summary</a>
-  <a href="#ach">Highlights</a>
-  <a href="#skills">Skills</a>
-  <a href="#xp">Expertise</a>
-  <a href="#work">Experience</a>
-  <a href="#edu">Education</a>
-  <a href="#cert">Certifications</a>
-</nav>
+<nav class="nav" aria-label="Sections"><a class="brand" href="#top">Ankit Verma</a><a href="#sum">Summary</a><a href="#ach">Highlights</a><a href="#skills">Skills</a><a href="#xp">Expertise</a><a href="#work">Experience</a><a href="#edu">Education</a><a href="#cert">Certifications</a></nav>
 
-<section class="sec sec-keep">
 <h2 id="sum">Professional Summary</h2>
 <p><strong>EHS Lead Auditor</strong> and Mechanical Engineer with <strong>7+ years</strong> in Environment, Health and Safety (EHS/HSE) across bridge, high-rise, housing and hydropower projects. Combines ISO 45001:2018 auditing and Indian statutory compliance with hands-on site leadership of workforces of <strong>1,000+</strong>. Uses <strong>Power BI</strong> and <strong>Power Automate</strong> to turn audit and observation data into dashboards and corrective actions.</p>
 <p><strong>Core expertise:</strong> ISO 45001 | BOCW Act | Factories Act | OSH Code 2020 | HIRA | Permit to Work | LOTO | Incident Investigation | CAPA | Power BI</p>
-</section>
 
-<section class="sec sec-keep">
 <h2 id="ach">Key Achievements</h2>
 <ul class="ach">
-<li class="wide"><strong>Zero fatalities</strong> and LTIFR/TRIR <strong>below 0.5</strong></li>
-<li class="wide"><strong>25%</strong> rise in hazard reporting (Molethu PMC) and <strong>15%</strong> less machinery downtime (SPS Construction)</li>
-<li>Safe man-hours: <span id="stat-manhours">1,04,04,043</span></li>
+<li><strong>Zero fatalities</strong> and LTIFR/TRIR <strong>below 0.5</strong></li>
+<li><strong>25%</strong> rise in hazard reporting (Molethu PMC) and <strong>15%</strong> less machinery downtime (SPS Construction)</li>
+<li>Safe man-hours: <span id="stat-manhours">10,404,043</span></li>
 <li>Trainings delivered: <span id="stat-trainings">88</span></li>
 <li>Mock drills conducted: <span id="stat-drills">48</span></li>
 <li>Audits conducted: <span id="stat-audits">27</span> (<span id="stat-internal">15</span> internal, <span id="stat-external">12</span> external)</li>
 <li>First aid cases treated: <span id="stat-firstaid">20</span></li>
 </ul>
 <p>Figures as of <span id="snap-date">1 December 2026</span></p>
-</section>
 
-<section class="sec">
 <h2 id="skills">Skills</h2>
 <ul class="skills">
-<li><strong>EHS and auditing:</strong> ISO 45001, ISO 14001 (working knowledge), OHSAS 18001, safety audits, incident investigation, CAPA, HIRA, JSA, method statements, permit to work (PTW), LOTO, fire safety, emergency response, first aid, PPE management</li>
+<li><strong>EHS and auditing:</strong> ISO 45001, ISO 14001 (working knowledge), safety audits, incident investigation, CAPA, HIRA, JSA, method statements, permit to work (PTW), LOTO, fire safety, emergency response, first aid, PPE management</li>
 <li><strong>Construction safety:</strong> working at height, fall protection, edge protection, scaffolding, formwork, tower crane and hoist safety, critical lift planning, precast segments, launching gantry, cantilever construction, confined space</li>
 <li><strong>Statutory compliance:</strong> OSH Code 2020, BOCW Act, Factories Act, Labour Codes 2025, Code on Wages 2019, Code on Social Security 2020, Industrial Relations Code 2020, EPFO, ESIC, minimum wages, bonus, gratuity, wage registers, contract labour, Shram Suvidha Portal</li>
 <li><strong>Environment and health:</strong> environmental aspects and impacts, waste management, occupational health and hygiene</li>
@@ -471,19 +246,14 @@ html.js .rv.in{opacity:1;translate:0 0}
 <li><strong>Digital tools:</strong> Power BI, Power Automate, MS Excel, Word, PowerPoint, MS Project, Jira, Kanban, Scrum, SAP, ERP, DPR/DMR/MIS reporting; basic HTML, JavaScript, React.js, Node.js, Bootstrap</li>
 <li><strong>Generative AI (working knowledge):</strong> prompt engineering, AI-assisted drafting of HIRA, JSA, toolbox talks and audit checklists, summarising incident and audit data, AI-assisted web and dashboard development, ChatGPT, Claude, Gemini, responsible AI use and protection of confidential site data</li>
 </ul>
-</section>
 
-<section class="sec">
 <h2 id="xp">Execution Expertise</h2>
 <div class="xpgrid">
 <div class="xp">
 <h3>Heavy Lifting and Launching Girders</h3>
 <ul>
-<li>Launching girder/gantry erection, dismantling and segment launching; precast segment shifting.</li>
-<li>Lift plans, rigging calculations, exclusion zones, pre-shift equipment inspection and third-party lifting certification.</li>
+<li>Launching gantry erection and dismantling, segment launching and precast segment shifting under approved lift plans, rigging calculations and exclusion zones.</li>
 </ul>
-</div>
-<div class="xp">
 <h3>Fire Safety: High-Rise Buildings</h3>
 <ul>
 <li>National Building Code of India (Part 4, Fire and Life Safety); hot work permits, firefighting provisions, evacuation routes and drills.</li>
@@ -501,67 +271,59 @@ html.js .rv.in{opacity:1;translate:0 0}
 <li>EPF, ESIC, minimum wages, bonus, gratuity, overtime, wage registers, muster rolls and contractor wage verification.</li>
 </ul>
 </div>
-<div class="xp">
-<h3>Web Development (Basic)</h3>
-<ul>
-<li>HTML, JavaScript, React.js, Node.js and Bootstrap; built this CV page with live date-based counters.</li>
-</ul>
 </div>
-</div>
-</section>
 
-<section class="sec">
 <h2 id="work">Work Experience</h2>
 
 <div class="job">
 <h3>EHS Lead Auditor, TUV Rheinland</h3>
 <p class="job-meta">Dec 2026 – Present | Mumbai</p>
-<p class="job-desc">Independently lead third-party EHS management system and statutory compliance audits across infrastructure, construction, and industrial client sites—owning the full audit lifecycle from scope planning and on-site verification through executive reporting, root-cause validation, and corrective action closure.</p>
+<p class="job-desc">Independently lead third-party EHS management system and statutory compliance audits across infrastructure, construction and industrial client sites, owning the full audit lifecycle from scope planning and on-site verification through reporting, root-cause validation and corrective action closure.</p>
 <ul>
-<li>Lead <strong>4 external EHS audits per month</strong> against <strong>ISO 45001:2018</strong>, BOCW Act, Factories Act, and Indian Labour Codes (including OSH Code 2020), benchmarking site safety governance against regulatory and client requirements.</li>
-<li>Prepare audit plans and checklists, chair opening and closing meetings, lead multi-disciplinary audit teams, document objective evidence, raise major/minor non-conformities (NCRs), and verify effective <strong>CAPA</strong> closure.</li>
-<li>Evaluate high-risk operational controls on site—including HIRA, Permit to Work (PTW), LOTO, heavy lifting and crane operations, working at height, electrical safety, fire protection, and emergency preparedness.</li>
-<li>Audit contractor safety management systems and HR payroll statutory compliance (EPFO, ESIC, wage registers, contractor licences, and Shram Suvidha filings), delivering clear, risk-ranked audit reports and Power BI compliance summaries to client leadership.</li>
+<li>Lead <strong>4 external EHS audits per month</strong> against <strong>ISO 45001:2018</strong>, BOCW Act, Factories Act and Indian Labour Codes (including OSH Code 2020).</li>
+<li>Prepare audit plans and checklists, chair opening and closing meetings, lead audit teams, document objective evidence, raise major and minor non-conformities and verify effective <strong>CAPA</strong> closure.</li>
+<li>Evaluate high-risk controls on site: HIRA, Permit to Work, LOTO, heavy lifting and crane operations, working at height, electrical safety, fire protection and emergency preparedness.</li>
+<li>Audit contractor safety management and HR payroll statutory compliance (EPFO, ESIC, wage registers, contractor licences, Shram Suvidha filings), delivering risk-ranked reports and Power BI compliance summaries to client leadership.</li>
 </ul>
 </div>
 
 <div class="job">
 <h3>EHS Manager, Andritz Operation and Maintenance Pvt Ltd</h3>
 <p class="job-meta">Jun 2026 – Nov 2026 | Pare HEP (110 MW), Arunachal Pradesh</p>
-<p class="job-desc">Headed site EHS operations for an operating 110 MW hydroelectric power plant, directing electro-mechanical maintenance safety, high-voltage isolation, confined space governance, emergency preparedness, and proactive workforce engagement so plant O&amp;M activities progressed with zero lost-time incidents.</p>
+<p class="job-desc">Headed site EHS for an operating 110 MW hydroelectric plant, directing electro-mechanical maintenance safety, high-voltage isolation, confined space governance, emergency preparedness and workforce engagement, with zero lost-time incidents.</p>
 <ul>
-<li>Orchestrated site-wide HSE strategy for hydropower operation and maintenance in compliance with <strong>ANDRITZ HSE standards</strong>, <strong>ISO 45001:2018</strong>, and CEA (Measures relating to Safety and Electric Supply) safety guidelines.</li>
-<li>Enforced strict <strong>Lock-Out/Tag-Out (LOTO)</strong> and <strong>Permit to Work (PTW)</strong> systems across high-voltage electromechanical systems, turbine overhauls, generator servicing, and switchyard operations.</li>
-<li>Supervised critical high-risk tasks including <strong>confined space entries</strong> (penstocks, spiral cases, draft tubes), hot work, and checklist-based inspection of lifting tools, tackles, and overhead cranes handling heavy generator components.</li>
-<li>Drove the <strong>SAFER CARDS</strong> behavioural observation programme, daily toolbox talks, and role-specific hazard training to elevate near-miss reporting and strengthen frontline safety ownership.</li>
-<li>Developed and tested site-specific emergency response protocols covering flood risk, water rescue, powerhouse/switchyard fire safety (NFPA 850 guidance), and confined space extraction through scheduled mock drills.</li>
+<li>Orchestrated site-wide HSE strategy in line with <strong>ANDRITZ HSE standards</strong>, <strong>ISO 45001:2018</strong> and CEA (Measures relating to Safety and Electric Supply) guidelines.</li>
+<li>Enforced <strong>Lock-Out/Tag-Out (LOTO)</strong> and <strong>Permit to Work (PTW)</strong> across high-voltage electromechanical systems, turbine overhauls, generator servicing and switchyard operations.</li>
+<li>Supervised <strong>confined space entries</strong> (penstocks, spiral cases, draft tubes), hot work, and inspection of lifting tools, tackles and overhead cranes handling heavy generator components.</li>
+<li>Drove the <strong>SAFER CARDS</strong> observation programme, daily toolbox talks and role-specific hazard training to strengthen near-miss reporting and frontline ownership.</li>
+<li>Developed and tested emergency protocols for flood risk, water rescue, powerhouse and switchyard fire safety (NFPA 850 guidance) and confined space extraction through mock drills.</li>
 </ul>
 </div>
 
 <div class="job">
 <h3>EHS Manager, JN Lighting India LLP</h3>
-<p class="job-meta">Jan 2026 – May 2026 | Client: IKEA India, 12-storey High-Rise Construction, Sector 47, Gurugram</p>
-<p class="job-desc">Owned end-to-end EHS leadership for a 12-storey commercial high-rise project, establishing the ISO 45001 safety management system, governing multi-contractor compliance, managing statutory portal filings, and building supervisor and worker competence across a high-density site.</p>
+<p class="job-meta">Jan 2026 – May 2026 | Client: IKEA India, 12-storey High-Rise, Sector 47, Gurugram</p>
+<p class="job-desc">Owned EHS for a 12-storey commercial high-rise, establishing the ISO 45001 system, governing multi-contractor compliance, managing statutory portal filings and building supervisor and worker competence on a high-density site.</p>
 <ul>
-<li>Designed and deployed an <strong>ISO 45001:2018</strong>-aligned HSE Management System meeting IKEA India corporate standards for a <strong>1,000+ daily workforce</strong> across civil, MEP, and finishing trades.</li>
-<li>Controlled high-rise execution risks up to the 12th floor—managing full-body fall arrest and lifeline systems, edge and shaft protection, scaffolding/formwork tagging, and vertical material handling via tower cranes and passenger/material hoists.</li>
-<li>Established and audited a multi-tier <strong>Permit to Work (PTW)</strong> system (height, hot work, confined space, electrical isolation), temporary electrical safety controls, and high-rise fire safety/evacuation drills aligned with NBC Part 4.</li>
-<li>Supervised EHS and statutory compliance across <strong>15+ subcontractors</strong> under the BOCW Act, Factories Act, and Labour Codes 2025, running monthly contractor audits and safety KPI reviews.</li>
-<li>Managed statutory registrations, returns, and contractor wage/PF/ESIC verifications on Shram Suvidha, EPFO, and State BOCW portals—clearing all regulatory and third-party client inspections with zero major observations.</li>
-<li>Launched the <strong>Safety Observation Card (SOC)</strong> programme, delivered worker safety inductions and toolbox talks, and trained site engineers and supervisors in HIRA, JSA, and Method Statement review.</li>
+<li>Designed and deployed an <strong>ISO 45001:2018</strong>-aligned HSE management system meeting IKEA India standards for a <strong>1,000+ daily workforce</strong> across civil, MEP and finishing trades.</li>
+<li>Controlled high-rise risks up to the 12th floor: fall arrest and lifelines, edge and shaft protection, scaffolding and formwork tagging, and vertical handling by tower cranes and hoists.</li>
+<li>Established and audited a multi-tier <strong>Permit to Work (PTW)</strong> system (height, hot work, confined space, electrical isolation), temporary electrical controls and fire and evacuation drills aligned with NBC Part 4.</li>
+<li>Supervised EHS and statutory compliance of <strong>15+ subcontractors</strong> under the BOCW Act, Factories Act and Labour Codes 2025, with monthly contractor audits and safety KPI reviews.</li>
+<li>Managed registrations, returns and contractor wage, PF and ESIC verification on Shram Suvidha, EPFO and State BOCW portals, clearing regulatory and client inspections with zero major observations.</li>
+<li>Launched the <strong>Safety Observation Card (SOC)</strong> programme, delivered inductions and toolbox talks, and trained engineers and supervisors in HIRA, JSA and method statement review.</li>
 </ul>
 </div>
 
 <div class="job">
 <h3>Senior Safety Officer, Molethu PMC Pvt Ltd</h3>
 <p class="job-meta">Aug 2024 – Jan 2026 | Client: NBCC (India) Ltd, PMAY Housing Project, ₹217 Cr, Port Blair</p>
-<p class="job-desc">Independently led project safety for a ₹217 Cr residential housing development under NBCC, owning HSE planning, daily site inspections, non-conformance tracking, third-party equipment certification, client reporting, and workforce engagement.</p>
+<p class="job-desc">Independently led project safety for a ₹217 Cr residential development under NBCC: HSE planning, daily inspections, non-conformance tracking, third-party equipment certification, client reporting and workforce engagement.</p>
 <ul>
-<li>Independently managed site EHS for a <strong>500+ workforce</strong>; authored and maintained project HSE plans, activity-specific HIRAs, JSAs, and Emergency Response Procedures.</li>
-<li>Conducted daily physical inspections of formwork, scaffolding, excavations, and temporary electrical installations; issued Non-Conformance Reports (NCRs), tracked timely CAPA closure, and managed third-party TPI certification of all lifting machinery and tackles.</li>
-<li>Achieved <strong>1 million safe man-hours</strong> without a Lost Time Injury (LTI), earning a formal letter of appreciation from NBCC (India) Ltd.</li>
-<li>Designed and launched a worker reward-and-recognition programme that improved frontline hazard and near-miss reporting <strong>by 25% in six months</strong>.</li>
-<li>Coordinated safety committee meetings, fire and emergency evacuation mock drills, occupational health check-ups, and DPR/DMR/MIS safety dashboards for PMC and NBCC leadership.</li>
+<li>Managed site EHS for a <strong>500+ workforce</strong>; authored project HSE plans, activity-specific HIRAs and JSAs, and emergency response procedures.</li>
+<li>Inspected formwork, scaffolding, excavations and temporary electrical installations daily; issued NCRs, tracked CAPA closure and managed third-party certification of lifting machinery and tackles.</li>
+<li>Achieved <strong>1 million safe man-hours</strong> without a lost-time injury, earning a letter of appreciation from NBCC (India) Ltd.</li>
+<li>Launched a reward and recognition programme that improved hazard and near-miss reporting <strong>by 25% in six months</strong>.</li>
+<li>Ran safety committee meetings, fire and evacuation mock drills, occupational health check-ups and DPR/DMR/MIS safety dashboards for PMC and NBCC leadership.</li>
 </ul>
 <p class="files"><a href="./nbcc-1m-safe-manhours.pdf">NBCC appreciation (PDF)</a></p>
 </div>
@@ -569,21 +331,18 @@ html.js .rv.in{opacity:1;translate:0 0}
 <div class="job">
 <h3>Safety Officer, SPS Construction India Pvt Ltd</h3>
 <p class="job-meta">Oct 2019 – Aug 2024 | Kumar Bhaskar Varma Bridge, Guwahati, ₹3,600 Cr (Client: Assam PWD; PMC: Systra)</p>
-<p class="job-desc">Led day-to-day safety execution and plant-and-machinery safety coordination on a ₹3,600 Cr extra-dosed river bridge over the Brahmaputra—spanning river piling, precast segment casting, heavy lifting, launching girder operations, and close coordination with contractor, Systra PMC, and Assam PWD teams.</p>
+<p class="job-desc">Led day-to-day safety execution and plant and machinery safety on a ₹3,600 Cr extradosed river bridge across the Brahmaputra: river piling, precast segment casting, heavy lifting and launching girder operations, in coordination with the contractor, Systra PMC and Assam PWD.</p>
 <ul>
-<li>Served as Primary Safety Officer across complex bridge construction phases including river pile foundations, high-rise piers, precast segment casting yard, heavy segment shifting, and superstructure erection.</li>
-<li>Enforced critical lift plans, crane stability and rigging calculations, exclusion zones, and daily inspection controls for tower cranes, crawler cranes, batching plants, and earthmoving fleets.</li>
-<li>Oversaw launching gantry erection/dismantling, traveller form operations, and cantilever segment launching; reviewed JSAs, Method Statements, and PTWs for all high-risk activities in coordination with Systra PMC.</li>
-<li>Contributed to <strong>9 million safe man-hours</strong> with zero fatalities; awarded the <strong>Safety &amp; Maintenance Excellence Award</strong> and <strong>Zero-Accident Recognition</strong> for safe lifting and machinery operations.</li>
-<li>Reduced machinery downtime <strong>by 15%</strong> through structured pre-shift mechanical inspection checklists, preventive maintenance coordination, and hands-on technical workshops on construction machinery maintenance and double box launchers.</li>
-<li>Supported P&amp;M procurement and vendor coordination in ERP, issuing <strong>1,000+ purchase orders and 200+ work orders</strong> while aligning contractors, consultants, and client teams on safety and schedule milestones.</li>
+<li>Primary Safety Officer across river pile foundations, high piers, the precast casting yard, heavy segment shifting and superstructure erection.</li>
+<li>Enforced critical lift plans, crane stability and rigging calculations, exclusion zones and daily inspection of tower cranes, crawler cranes, batching plants and earthmoving fleets.</li>
+<li>Oversaw launching gantry erection and dismantling, traveller form operations and cantilever segment launching; reviewed JSAs, method statements and PTWs with Systra PMC.</li>
+<li>Contributed to <strong>9 million safe man-hours</strong> with zero fatalities; awarded the <strong>Safety &amp; Maintenance Excellence Award</strong> and Zero-Accident Recognition for safe lifting and machinery operations.</li>
+<li>Reduced machinery downtime <strong>by 15%</strong> through pre-shift inspection checklists, preventive maintenance coordination and technical workshops on machinery maintenance and double box launchers.</li>
+<li>Supported P&amp;M procurement and vendor coordination in ERP, issuing <strong>1,000+ purchase orders and 200+ work orders</strong>.</li>
 </ul>
 <p class="files"><a href="./sps-experience-letter.pdf">Experience letter</a> · <a href="./sps-recognition-safety.pdf">Zero-accident recognition</a> · <a href="./sps-excellence-maintenance.pdf">Excellence award</a> · <a href="./sps-workshop-machinery.pdf">Machinery workshop</a> · <a href="./sps-workshop-launcher.pdf">Launcher workshop</a></p>
 </div>
 
-</section>
-
-<section class="sec sec-keep">
 <h2 id="edu">Education</h2>
 <ul>
 <li>B.Tech, Mechanical Engineering, Dr. A.P.J. Abdul Kalam Technical University (IEC College, Noida), 2019, First Division <span class="files"><a href="./btech-mechanical-engineering.pdf">Degree</a> · <a href="./btech-marksheets.pdf">Marksheets</a></span></li>
@@ -592,9 +351,7 @@ html.js .rv.in{opacity:1;translate:0 0}
 <li>Class XII, CBSE, 2015 <span class="files"><a href="./12th-marksheet.pdf">Marksheet</a></span></li>
 <li>Class X, RBSE, 2012, 73.83% <span class="files"><a href="./10th-marksheet.pdf">Marksheet</a></span></li>
 </ul>
-</section>
 
-<section class="sec sec-keep">
 <h2 id="cert">Certifications and Memberships</h2>
 <ul>
 <li>Professional Certificate Program in Project Management, E&amp;ICT Academy IIT Guwahati, 2025 <span class="files"><a href="./project-management-diploma.pdf">Certificate</a></span></li>
@@ -613,16 +370,7 @@ html.js .rv.in{opacity:1;translate:0 0}
 <li>CAT 2027 (Common Admission Test), preparing to appear</li>
 <li>Member, Fire and Security Association of India (FSAI), 2025</li>
 </ul>
-</section>
-
-<div class="closing">
-  <h2>Let’s build safer projects</h2>
-  <p>Looking for an EHS leader who protects people and keeps work on schedule? I would like to hear about your project.</p>
-  <div class="cta">
-    <a class="btn" href="mailto:mechanicalankitv@gmail.com">Email Ankit</a>
-    <a class="btn alt" href="tel:+917976544885">Call now</a>
-  </div>
-</div>
+<div class="closing"><h2>Let’s build safer projects</h2><p>Looking for an EHS leader who protects people and keeps work on schedule? I would like to hear about your project.</p><div class="cta"><a class="btn" href="mailto:mechanicalankitv@gmail.com">Email Ankit</a><a class="btn alt" href="tel:+917976544885">Call now</a></div></div>
 </main>
 <script>
 (() => {
@@ -640,7 +388,7 @@ html.js .rv.in{opacity:1;translate:0 0}
     internal, external,
     firstaid: 20 + months
   };
-  const fmt = n => n.toLocaleString('en-IN');
+  const fmt = n => n.toLocaleString('en-US');
   const items = Object.entries(values)
     .map(([k, v]) => [document.getElementById('stat-' + k), v])
     .filter(([el]) => el);
@@ -675,7 +423,7 @@ html.js .rv.in{opacity:1;translate:0 0}
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
     }), { threshold: 0.1 });
     targets.forEach(t => io.observe(t));
-    setTimeout(() => targets.forEach(t => t.classList.add('in')), 4000);
+    setTimeout(() => targets.forEach(t => t.classList.add('in')), 6000);
   }
   const bar = document.querySelector('.bar i');
   const onScroll = () => {
@@ -703,6 +451,16 @@ html.js .rv.in{opacity:1;translate:0 0}
   const original = document.title;
   window.addEventListener('beforeprint', () => { document.title = 'Ankit Verma - EHS Lead Auditor - CV'; });
   window.addEventListener('afterprint', () => { document.title = original; });
+})();
+
+(() => {
+  const nav = document.querySelector('.nav'), top = document.getElementById('top');
+  if (!nav || !top || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(([e]) => nav.classList.toggle('stuck', !e.isIntersecting), { rootMargin: '-60px 0px 0px 0px' }).observe(top);
+  new MutationObserver(() => {
+    const on = nav.querySelector('a.on');
+    if (on) nav.scrollTo({ left: on.offsetLeft - nav.clientWidth / 2 + on.offsetWidth / 2, behavior: 'smooth' });
+  }).observe(nav, { subtree: true, attributes: true, attributeFilter: ['class'] });
 })();
 </script>
 </body>
