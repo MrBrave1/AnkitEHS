@@ -93,6 +93,21 @@ nav a,nav button{flex:1 1 auto;white-space:nowrap;text-align:center;font-size:cl
 .job>ul{grid-column:2;grid-row:1/span 3}
 .job::before{content:"";position:absolute;left:-8px;top:5px;width:13px;height:13px;border-radius:50%;background:var(--accent)}
 }
+@media screen{
+header{background:linear-gradient(120deg,#0f2a43,#123f62 60%,#0b5f6c)}
+h2{position:relative;border-bottom:2px solid var(--line)}
+h2::after{content:"";position:absolute;left:0;bottom:-3px;width:64px;height:4px;background:#f2b705}
+#ach{margin-top:24px;padding:1px 18px 16px;border-radius:16px;color:#e6f0f8;background:linear-gradient(135deg,#0f2a43,#134b66);border:1px solid rgba(255,255,255,.14)}
+#ach h2{color:#fff;border-color:rgba(255,255,255,.2);margin-top:14px}
+#ach .stats{background:none;border:0;gap:10px}
+#ach .stats li{background:rgba(255,255,255,.08);border-radius:10px}
+#ach .stats b{color:#ffd257}
+.job>ul{background:var(--soft);border-radius:12px;padding:12px 16px 12px 34px;margin-top:6px}
+#skills p{background:var(--soft);border-left:4px solid var(--accent);border-radius:8px;padding:9px 14px;margin:8px 0}
+#edu,#cert{background:linear-gradient(var(--soft),transparent);border-radius:14px;padding:0 16px 12px}
+}
+@media screen{header{user-select:none;-webkit-user-select:none;cursor:pointer}}
+@media screen{header::after{position:relative;z-index:1}header h1,header p{text-shadow:0 1px 4px rgba(0,10,20,.85)}}
 </style>
 </head>
 <body>
@@ -122,7 +137,7 @@ nav a,nav button{flex:1 1 auto;white-space:nowrap;text-align:center;font-size:cl
 <li><b id="stat-drills">48</b>mock drills conducted</li>
 <li><b id="stat-firstaid">20</b>first aid cases treated</li>
 </ul>
-
+<p class="note">Activity counts are running estimates at <span id="snap-date">1 December 2026</span>, projected from a 1 December 2026 baseline.</p>
 </section>
 
 <section id="work">
@@ -262,40 +277,69 @@ nav a,nav button{flex:1 1 auto;white-space:nowrap;text-align:center;font-size:cl
 (() => {
   const hd = document.getElementById('top'), cv = hd.querySelector('canvas'), ctx = cv.getContext('2d');
   if (!ctx || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let w, h, a, b, img, raf = 0, life = 0;
+  let S, w, h, a, b, damp, img, raf = 0, prevT = 0, last = null, down = null;
   const fit = () => {
-    const nw = Math.ceil(hd.clientWidth / 3), nh = Math.ceil(hd.clientHeight / 3);
-    if (nw === w && nh === h) return;
-    w = cv.width = nw; h = cv.height = nh;
-    a = new Float32Array(w * h); b = new Float32Array(w * h); img = ctx.createImageData(w, h);
+    const nS = Math.max(2, Math.ceil(hd.clientWidth / 520)), nw = Math.ceil(hd.clientWidth / nS), nh = Math.ceil(hd.clientHeight / nS);
+    if (nS === S && nw === w && nh === h) return;
+    S = nS; w = cv.width = nw; h = cv.height = nh;
+    a = new Float32Array(w * h); b = new Float32Array(w * h); damp = new Float32Array(w * h); img = ctx.createImageData(w, h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++)
+      damp[y * w + x] = 0.993 - Math.max(0, 8 - Math.min(x, y, w - 1 - x, h - 1 - y)) * 0.006;
   };
-  const step = () => {
+  const sim = () => {
     for (let y = 1; y < h - 1; y++) for (let x = 1, i = y * w + 1; x < w - 1; x++, i++)
-      b[i] = ((a[i - 1] + a[i + 1] + a[i - w] + a[i + w]) / 2 - b[i]) * 0.975;
+      b[i] = ((a[i - 1] + a[i + 1] + a[i - w] + a[i + w]) / 2 - b[i]) * damp[i];
     [a, b] = [b, a];
-    const d = img.data;
-    for (let i = w; i < w * h - w; i++) {
-      const s = a[i - 1] - a[i + 1] + a[i - w] - a[i + w], p = i * 4;
-      d[p] = s > 0 ? 170 : 0; d[p + 1] = s > 0 ? 225 : 8; d[p + 2] = s > 0 ? 255 : 25;
-      d[p + 3] = Math.min(150, Math.abs(s) * 4);
+  };
+  const paint = time => {
+    const d = img.data, T = time / 1000;
+    for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) {
+      const slope = x && y && x < w - 1 && y < h - 1 ? a[i - 1] - a[i + 1] + a[i - w] - a[i + w] : 0;
+      const X = x * S, Y = y * S, u = x / w, p = i * 4;
+      const swell = Math.sin(X * 0.021 + Y * 0.038 + T * 1.4) + Math.sin(X * 0.013 - Y * 0.047 + T * 1.1) + 0.6 * Math.sin(X * 0.047 + Y * 0.011 - T * 1.9);
+      const l = slope + swell * 2.3, glint = l > 4 ? Math.min(60, (l - 4) * (l - 4) * 0.45) : 0;
+      d[p] = 15 - 4 * u + l * 1.2 + glint;
+      d[p + 1] = 42 + 50 * u + l * 2.8 + glint * 1.2;
+      d[p + 2] = 67 + 40 * u + l * 3.4 + glint * 1.3;
+      d[p + 3] = 255;
     }
     ctx.putImageData(img, 0, 0);
-    if (--life > 0) raf = requestAnimationFrame(step);
-    else { raf = 0; a.fill(0); b.fill(0); ctx.clearRect(0, 0, w, h); }
   };
-  const drop = (e, power) => {
+  const frame = t => {
+    raf = requestAnimationFrame(frame);
+    if (t - prevT < 15) return;
+    prevT = t; fit(); sim(); sim(); paint(t);
+  };
+  const drop = (px, py, power) => {
     fit();
-    const r = hd.getBoundingClientRect();
-    const cx = Math.floor((e.clientX - r.left) / 3), cy = Math.floor((e.clientY - r.top) / 3);
-    for (let y = -5; y <= 5; y++) for (let x = -5; x <= 5; x++) {
-      const px = cx + x, py = cy + y, k = 1 - Math.hypot(x, y) / 5;
-      if (k > 0 && px > 0 && py > 0 && px < w - 1 && py < h - 1) a[py * w + px] += power * k;
+    const cx = Math.round(px / S), cy = Math.round(py / S), R = 5;
+    for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) {
+      const x = cx + dx, y = cy + dy, r = Math.hypot(dx, dy);
+      if (r < R && x > 0 && y > 0 && x < w - 1 && y < h - 1) a[y * w + x] -= power * (Math.cos(Math.PI * r / R) + 1) / 2;
     }
-    life = 200;
-    if (!raf) raf = requestAnimationFrame(step);
   };
-  hd.addEventListener('pointerdown', e => drop(e, 220));
-  hd.addEventListener('pointermove', e => { if (e.buttons) drop(e, 40); });
+  const point = e => { const r = hd.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  hd.addEventListener('pointerdown', e => { down = last = point(e); });
+  hd.addEventListener('pointermove', e => {
+    const [x, y] = point(e);
+    if (last) {
+      const n = Math.ceil(Math.hypot(x - last[0], y - last[1]) / (S * 3));
+      for (let k = 1; k <= n; k++) drop(last[0] + (x - last[0]) * k / n, last[1] + (y - last[1]) * k / n, 10);
+    }
+    last = [x, y];
+  });
+  hd.addEventListener('pointerup', e => {
+    const [x, y] = point(e);
+    if (down && Math.hypot(x - down[0], y - down[1]) < 10) drop(x, y, 75);
+    down = null;
+    if (e.pointerType === 'touch') last = null;
+  });
+  ['pointercancel', 'pointerleave'].forEach(n => hd.addEventListener(n, () => { last = down = null; }));
+  new IntersectionObserver(([e]) => {
+    cancelAnimationFrame(raf); raf = 0;
+    if (e.isIntersecting) raf = requestAnimationFrame(frame);
+  }).observe(hd);
+  setTimeout(() => drop(hd.clientWidth * 0.78, hd.clientHeight * 0.4, 75), 700);
 })();
 </script>
 </body>
