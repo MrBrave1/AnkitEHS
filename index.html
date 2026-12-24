@@ -109,6 +109,9 @@ h2::after{content:"";position:absolute;left:0;bottom:-3px;width:64px;height:4px;
 @media screen{header{user-select:none;-webkit-user-select:none;cursor:pointer}}
 @media screen{header::after{position:relative;z-index:1}header h1,header p{text-shadow:0 1px 4px rgba(0,10,20,.85)}}
 @media screen{header{isolation:isolate}nav{z-index:10}}
+@media screen{nav{transition:translate .25s,opacity .25s,visibility .25s}nav.away{translate:0 150%;opacity:0;visibility:hidden}}
+@media screen and (max-height:520px){header{padding-top:12px;padding-bottom:10px}header h1{font-size:30px}header .role{font-size:1.05em}header::after{margin-top:10px}nav{padding:4px}nav a,nav button{font-size:12px;padding:5px 9px}}
+@media screen and (max-height:300px){body{padding-bottom:0}nav{position:static;margin:8px}}
 </style>
 </head>
 <body>
@@ -341,6 +344,19 @@ h2::after{content:"";position:absolute;left:0;bottom:-3px;width:64px;height:4px;
     if (e.isIntersecting) raf = requestAnimationFrame(frame);
   }).observe(hd);
   setTimeout(() => drop(hd.clientWidth * 0.78, hd.clientHeight * 0.4, 75), 700);
+})();
+</script>
+<script>
+(() => {
+  const nav = document.querySelector('nav'), line = document.querySelector('#top p:last-of-type');
+  const place = () => {
+    const covers = getComputedStyle(nav).position === 'fixed' && line.getBoundingClientRect().bottom > innerHeight - nav.offsetHeight - 12;
+    nav.classList.toggle('away', covers);
+  };
+  addEventListener('scroll', place, { passive: true });
+  addEventListener('resize', place);
+  addEventListener('load', place);
+  place();
 })();
 </script>
 </body>
