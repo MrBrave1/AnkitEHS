@@ -108,6 +108,7 @@ h2::after{content:"";position:absolute;left:0;bottom:-3px;width:64px;height:4px;
 }
 @media screen{header{user-select:none;-webkit-user-select:none;cursor:pointer}}
 @media screen{header::after{position:relative;z-index:1}header h1,header p{text-shadow:0 1px 4px rgba(0,10,20,.85)}}
+@media screen{header{isolation:isolate}nav{z-index:10}}
 </style>
 </head>
 <body>
@@ -137,7 +138,7 @@ h2::after{content:"";position:absolute;left:0;bottom:-3px;width:64px;height:4px;
 <li><b id="stat-drills">48</b>mock drills conducted</li>
 <li><b id="stat-firstaid">20</b>first aid cases treated</li>
 </ul>
-<!-- <p class="note">Activity counts are running estimates at <span id="snap-date">1 December 2026</span>, projected from a 1 December 2026 baseline.</p> -->
+<p class="note">Activity counts are running estimates at <span id="snap-date">1 December 2026</span>, projected from a 1 December 2026 baseline.</p>
 </section>
 
 <section id="work">
