@@ -58,6 +58,7 @@ td{padding:7px 5px}
 tr{break-inside:avoid}
 tfoot{display:table-row-group}
 }
+.est::after{content:" (est.)"}
 </style>
 </head>
 <body>
@@ -85,7 +86,7 @@ tfoot{display:table-row-group}
 <tr data-sites="1"><td><strong>IKEA India 12-storey high-rise</strong>, Gurugram<small>Site and subcontractor KPI audits across 15+ subcontractors to ISO 45001:2018, IKEA standards, NBC Part 4 and labour law: fall and edge protection, scaffolding, cranes, permits, EPFO, ESIC and BOCW filings.</small></td><td>EHS Manager, JN Lighting</td><td>Jan – May 2026</td><td class="i">9</td><td class="e">0</td></tr>
 <tr data-sites="1"><td><strong>NBCC ₹217 Cr PMAY housing project</strong>, Port Blair<small>PMC-side audits of the contractor against the project HSE plan, BOCW Act and NBCC norms: formwork, scaffolds, excavations, temporary power, lifting certification, NCR and CAPA closure.</small></td><td>Senior Safety Officer, Molethu PMC</td><td>Aug 2024 – Jan 2026</td><td class="i">0</td><td class="e">6</td></tr>
 </tbody>
-<tfoot><tr><td colspan="3">Total: <span id="f-t">27</span> audits</td><td class="i" id="f-i">15</td><td class="e" id="f-e">12</td></tr></tfoot>
+<tfoot><tr><td colspan="3">Logged total: <span id="f-t">27</span> audits</td><td class="i" id="f-i">15</td><td class="e" id="f-e">12</td></tr><tr id="est-row" hidden><td colspan="3">Estimated since 1 December 2026, not yet logged</td><td class="i" id="g-i">0</td><td class="e" id="g-e">0</td></tr></tfoot>
 </table>
 </div>
 <nav><a href="./index.html">CV</a><button type="button" onclick="window.print()">Save PDF</button></nav>
@@ -95,9 +96,30 @@ tfoot{display:table-row-group}
   const rows = [...document.querySelectorAll('tbody tr')];
   const sum = c => rows.reduce((t, r) => t + Number(r.querySelector(c).textContent), 0);
   const i = sum('.i'), e = sum('.e');
-  $('s-i').textContent = $('f-i').textContent = i;
-  $('s-e').textContent = $('f-e').textContent = e;
-  $('s-t').textContent = $('f-t').textContent = i + e;
+  $('f-i').textContent = i;
+  $('f-e').textContent = e;
+  $('f-t').textContent = i + e;
+  const now = new Date();
+  const months = Math.max(0, (now.getFullYear() - 2026) * 12 + now.getMonth() - 11);
+  const tiles = [['s-t', i + e, months * 6], ['s-i', i, months * 2], ['s-e', e, months * 4]];
+  $('g-i').textContent = months * 2;
+  $('g-e').textContent = months * 4;
+  $('est-row').hidden = !months;
+  if (months) tiles.forEach(t => $(t[0]).closest('li').classList.add('est'));
+  const show = p => tiles.forEach(([id, v, g]) => { $(id).textContent = Math.floor((v + g) * p); });
+  let frame = 0;
+  const finish = () => { cancelAnimationFrame(frame); show(1); };
+  finish();
+  addEventListener('beforeprint', finish);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const t0 = performance.now();
+    const step = t => {
+      const p = Math.max(0, Math.min((t - t0) / 1200, 1));
+      show(1 - Math.pow(1 - p, 3));
+      if (p < 1) frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+  }
   $('s-s').textContent = rows.reduce((t, r) => t + Number(r.dataset.sites), 0);
   const buttons = document.querySelectorAll('.filters button');
   buttons.forEach(b => b.addEventListener('click', () => {
