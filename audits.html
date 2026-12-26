@@ -10,10 +10,14 @@
 :root{color-scheme:light;--paper:#fff;--ink:#1f2d3a;--head:#0f2a43;--accent:#0b6e79;--line:#d8e0e6;--soft:#f4f7f9}
 @media screen and (prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#121d28;--ink:#d5dee6;--head:#f0f5f9;--accent:#5cc8d2;--line:#2a3a49;--soft:#182635}}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--paper);color:var(--ink);font:16px/1.55 "Source Sans 3","Segoe UI",Arial,sans-serif;padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 "Source Sans 3","Segoe UI",Arial,sans-serif;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 header{background:linear-gradient(120deg,#0f2a43,#123f62 60%,#0b5f6c);color:#dce8f2;padding:calc(26px + env(safe-area-inset-top)) max(4vw,16px) 20px;border-bottom:5px solid #f2b705}
 h1{font:800 clamp(26px,5vw,42px)/1.2 Archivo,Arial,sans-serif;color:#fff}
 header a{color:#ffd257}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.actions a,.actions button{padding:8px 18px;border:0;border-radius:30px;font:600 14px Arial,sans-serif;text-decoration:none;cursor:pointer}
+.actions a{background:#fff;color:#0f2a43}
+.actions button{background:#f2b705;color:#0f2a43}
 .body{padding:20px max(4vw,16px)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;list-style:none}
 .stats li{background:#0f2a43;color:#e6f0f8;border-radius:12px;padding:12px}
@@ -30,9 +34,6 @@ td strong{color:var(--head)}
 tfoot td{background:var(--soft);font-weight:700}
 tr[hidden]{display:none!important}
 .fi .e,.fe .i{display:none!important}
-nav{position:fixed;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));margin:auto;width:fit-content;display:flex;gap:6px;padding:6px;border-radius:40px;background:#0f2a43;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-nav a,nav button{color:#fff;text-decoration:none;padding:8px 18px;border:0;border-radius:30px;background:none;font:600 14px Arial,sans-serif;cursor:pointer}
-nav button{background:#f2b705;color:#0f2a43}
 @media screen and (max-width:700px){
 .stats{grid-template-columns:1fr 1fr}
 table,tbody,tfoot,tr,td{display:block}
@@ -48,7 +49,7 @@ td.i,td.e{display:inline-block;font-weight:700}
 body{padding:0;font:10.5pt/1.35 Arial,sans-serif}
 header{background:none;color:#111;padding:0 0 6px;border-bottom:2pt solid #0f2a43}
 h1{color:#0f2a43;font-size:19pt}
-header a,.filters,nav{display:none}
+header a,.filters,.actions{display:none}
 .body{padding:10px 0}
 .stats li{background:none;color:#111;border:1px solid #bbb;border-radius:0;padding:6px 8px}
 .stats b{color:#0f2a43;font-size:14pt}
@@ -64,7 +65,8 @@ tfoot{display:table-row-group}
 <body>
 <header>
 <h1>Ankit Verma: EHS Audit Log</h1>
-<p>Internal and external audits by project, as of December 2026. <a href="./index.html">Back to CV</a></p>
+<p>Internal and external audits by project, as of December 2026.</p>
+<div class="actions"><a href="./index.html">← Back to CV</a><button type="button" onclick="window.print()">Save PDF</button></div>
 </header>
 <div class="body">
 <ul class="stats">
@@ -89,7 +91,6 @@ tfoot{display:table-row-group}
 <tfoot><tr><td colspan="3">Logged total: <span id="f-t">27</span> audits</td><td class="i" id="f-i">15</td><td class="e" id="f-e">12</td></tr><tr id="est-row" hidden><td colspan="3">Estimated since 1 December 2026, not yet logged</td><td class="i" id="g-i">0</td><td class="e" id="g-e">0</td></tr></tfoot>
 </table>
 </div>
-<nav><a href="./index.html">CV</a><button type="button" onclick="window.print()">Save PDF</button></nav>
 <script>
 (() => {
   const $ = id => document.getElementById(id), table = document.querySelector('table');
@@ -129,6 +130,24 @@ tfoot{display:table-row-group}
     rows.forEach(r => { r.hidden = !!f && r.querySelector(f === 'fi' ? '.i' : '.e').textContent === '0'; });
     $('f-t').textContent = f === 'fi' ? i : f === 'fe' ? e : i + e;
   }));
+})();
+</script>
+<script>
+(() => {
+  const CODE = ''; // put your GoatCounter code between the quotes
+  if (!CODE) return;
+  const site = 'https://' + CODE + '.goatcounter.com';
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://gc.zgo.at/count.js';
+  tag.dataset.goatcounter = site + '/count';
+  document.head.appendChild(tag);
+  const box = document.getElementById('view-count');
+  if (!box || location.hash !== '#views') return;
+  fetch(site + '/counter/' + encodeURIComponent(location.pathname) + '.json')
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(d => { box.textContent = 'CV views: ' + d.count; box.hidden = false; })
+    .catch(() => { box.textContent = 'View count not available yet'; box.hidden = false; });
 })();
 </script>
 </body>
