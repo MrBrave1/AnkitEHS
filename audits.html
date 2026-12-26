@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ankit Verma - EHS Audit Log</title>
+<meta name="description" content="Project-wise internal and external EHS audit log of Ankit Verma, EHS Lead Auditor and EHS Manager.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef2f5;--paper:#fff;--ink:#1f2d3a;--head:#0f2a43;--accent:#0b6e79;--gold:#f2b705;--line:#d8e0e6;--soft:#f4f7f9}
+@media screen and (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0b131b;--paper:#121d28;--ink:#d5dee6;--head:#f0f5f9;--accent:#5cc8d2;--gold:#ffd257;--line:#2a3a49;--soft:#182635}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3","Segoe UI",Arial,sans-serif;padding:0 0 calc(76px + env(safe-area-inset-bottom));min-height:100vh;overflow-wrap:break-word}
+main{width:100%;max-width:1120px;margin:0 auto;background:var(--paper);min-height:100vh;box-shadow:0 20px 60px rgba(10,30,50,.12)}
+header{background:linear-gradient(120deg,#0f2a43,#123f62 60%,#0b5f6c);color:#dce8f2;padding:calc(30px + env(safe-area-inset-top)) clamp(16px,4vw,44px) 24px;position:relative}
+header::after{content:"";display:block;height:5px;margin-top:20px;background:repeating-linear-gradient(135deg,#f2b705 0 12px,transparent 12px 24px)}
+h1,h2,h3{font-family:Archivo,"Segoe UI",Arial,sans-serif;color:var(--head);line-height:1.25}
+h1{color:#fff;font-size:clamp(28px,6vw,44px);font-weight:800}
+.role{font-size:clamp(15px,2.2vw,19px);font-weight:700;color:#ffd257;margin-top:4px}
+header p{margin-top:4px;font-size:clamp(13.5px,1.5vw,15.5px)}
+header a{color:#fff}
+.body{padding:14px clamp(16px,4vw,44px) 40px}
+h2{font-size:19px;margin:26px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line);position:relative}
+h2::after{content:"";position:absolute;left:0;bottom:-3px;width:64px;height:4px;background:var(--gold)}
+h3{font-size:16.5px;margin-bottom:4px}
+a{color:var(--accent)}
+
+/* Summary KPI Banner */
+.summary-box{margin-top:16px;padding:14px 18px 16px;border-radius:16px;color:#e6f0f8;background:linear-gradient(135deg,#0f2a43,#134b66);border:1px solid rgba(255,255,255,.14)}
+.summary-box h2{color:#fff;border-color:rgba(255,255,255,.2);margin:0 0 12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;list-style:none}
+.stats li{background:rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;font-size:.88em;line-height:1.3}
+.stats b{display:block;font:800 clamp(22px,3.2vw,32px)/1.15 Archivo,Arial,sans-serif;color:#ffd257;font-variant-numeric:tabular-nums}
+.note{font-size:.8em;opacity:.82;margin-top:8px}
+
+/* Filter Bar */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px;align-items:center}
+.filters button{border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:7px 14px;border-radius:30px;font:600 13.5px "Source Sans 3",Arial,sans-serif;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.filters button:hover{border-color:var(--accent);color:var(--accent)}
+.filters button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* Responsive Table */
+.table-wrap{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+table{width:100%;border-collapse:collapse;min-width:660px;font-size:.94em}
+thead th{background:#0f2a43;color:#fff;text-align:left;padding:11px 12px;font-family:Archivo,Arial,sans-serif;font-size:.86em;letter-spacing:.3px}
+thead th.num,tbody td.num,tfoot td.num{text-align:center;font-variant-numeric:tabular-nums}
+tbody td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:var(--soft)}
+tbody tr.ongoing-row{background:rgba(11,110,121,.08)}
+tbody tr.hidden{display:none}
+tfoot td{padding:11px 12px;background:var(--soft);font-weight:700;color:var(--head);border-top:2px solid var(--head)}
+.proj-name{font-weight:700;color:var(--head)}
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:.76em;font-weight:700;white-space:nowrap}
+.badge-ext{background:rgba(11,110,121,.14);color:var(--accent)}
+.badge-int{background:rgba(242,183,5,.22);color:#7a5a00}
+.badge-both{background:rgba(15,42,67,.14);color:var(--head)}
+@media screen and (prefers-color-scheme:dark){
+  .badge-int{color:#ffd257}
+  .badge-both{background:rgba(92,200,210,.2);color:#e6f0f8}
+  tbody tr.ongoing-row{background:rgba(92,200,210,.12)}
+}
+
+/* Project Scope Cards */
+.scope-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:10px}
+.card{background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:14px 16px}
+.card.hidden{display:none}
+.card-meta{font-size:.85em;font-weight:700;color:var(--accent);margin-bottom:6px}
+.card p{font-size:.93em}
+
+/* Floating Bottom Navigation */
+nav{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));left:0;right:0;margin:auto;width:fit-content;max-width:calc(100% - 16px);display:flex;gap:4px;padding:6px;border-radius:40px;background:#0f2a43;box-shadow:0 10px 30px rgba(0,0,0,.35);z-index:10}
+nav a,nav button{flex:1 1 auto;white-space:nowrap;text-align:center;color:#fff;text-decoration:none;padding:8px clamp(10px,2vw,16px);border-radius:30px;font:600 clamp(12px,3vw,14.5px) "Source Sans 3",Arial,sans-serif;border:0;background:none;cursor:pointer}
+nav a:hover{background:#24486a}
+nav button{background:#f2b705;color:#0f2a43}
+a:focus-visible,button:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+
+@media screen and (max-width:640px){
+  .stats{grid-template-columns:1fr 1fr}
+  nav{width:auto;margin:0 8px}
+}
+
+/* Clean ATS-Friendly A4 Print / PDF */
+@page{size:A4 portrait;margin:12mm 12mm 14mm}
+@media print{
+  :root{--paper:#fff;--ink:#111;--head:#0f2a43;--accent:#0b5963;--line:#bbb;--soft:#fff}
+  body{background:#fff;color:#111;padding:0;font:10pt/1.35 Arial,Helvetica,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  main{max-width:none;box-shadow:none;min-height:0}
+  nav,.filters,header::after{display:none!important}
+  header{background:none;color:#111;padding:0 0 6px;border-bottom:2pt solid #0f2a43}
+  h1{color:#0f2a43;font-size:18pt}
+  .role{color:#0b5963;font-size:10.5pt}
+  header a{color:#111;text-decoration:none}
+  .body{padding:0}
+  .summary-box{background:none;color:#111;border:1px solid #bbb;border-radius:0;padding:6px 10px;margin-top:8px}
+  .summary-box h2{color:#0f2a43;border-color:#0f2a43;font-size:11pt;margin-bottom:6px}
+  .stats{grid-template-columns:repeat(4,1fr);gap:6px}
+  .stats li{background:none;border:1px solid #ccc;border-radius:0;padding:5px 8px}
+  .stats b{color:#0f2a43;font-size:13pt}
+  h2{font-size:11.5pt;margin:12px 0 6px;padding-bottom:2px;border-bottom:1px solid #0f2a43;break-after:avoid}
+  h2::after{display:none}
+  .table-wrap{overflow:visible;border:0;border-radius:0}
+  table{min-width:0;font-size:8.8pt;border:1px solid #bbb}
+  thead th{background:#0f2a43;color:#fff;padding:6px 7px}
+  tbody td,tfoot td{padding:5px 7px;border-color:#bbb}
+  .scope-grid{display:block}
+  .card{border:0;border-left:2px solid #0f2a43;border-radius:0;padding:4px 0 4px 10px;margin-bottom:6px;break-inside:avoid}
+  .card-meta{color:#0b5963;margin-bottom:2px}
+  tr{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main>
+<header id="top">
+  <h1>Ankit Verma — EHS Audit Log</h1>
+  <p class="role">Project-Wise Record of Internal and External EHS Audits</p>
+  <p>EHS Lead Auditor | EHS Manager | Mumbai, Maharashtra | <a href="mailto:mechanicalankitv@gmail.com">mechanicalankitv@gmail.com</a> | <a href="./index.html">Back to CV</a></p>
+</header>
+
+<div class="body">
+  <section class="summary-box" id="summary">
+    <h2>Live Audit Summary</h2>
+    <ul class="stats">
+      <li><b id="stat-audits">27</b>total audits conducted</li>
+      <li><b id="stat-internal">15</b>internal audits</li>
+      <li><b id="stat-external">12</b>external audits</li>
+      <li><b id="stat-projects">7</b>projects audited</li>
+    </ul>
+    <p class="note">Synced with CV live counter as of <span id="snap-date">1 December 2026</span> — baseline 15 internal and 12 external audits on 1 December 2026, incrementing by +2 internal and +4 external audits per month.</p>
+  </section>
+
+  <section id="table-sec">
+    <h2>Project-Wise Audit Register</h2>
+    <div class="filters" role="group" aria-label="Filter audits by type">
+      <button type="button" class="active" data-filter="all">All Projects</button>
+      <button type="button" data-filter="external">External Audits</button>
+      <button type="button" data-filter="internal">Internal Audits</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Project / Site</th>
+            <th>Location</th>
+            <th>Organisation &amp; Role</th>
+            <th>Auditee / Scope</th>
+            <th class="num">Internal</th>
+            <th class="num">External</th>
+            <th class="num">Total</th>
+          </tr>
+        </thead>
+        <tbody id="audit-rows">
+          <tr id="row-ongoing" class="ongoing-row hidden" data-type="both">
+            <td class="proj-name">TÜV Rheinland — Ongoing Client &amp; System Audits</td>
+            <td>MMR &amp; Pan-India</td>
+            <td>TÜV Rheinland, EHS Lead Auditor</td>
+            <td>External: Third-party client sites; Internal: Management system and compliance reviews <span class="badge badge-both">Live Monthly</span></td>
+            <td class="num" id="ongoing-int">0</td>
+            <td class="num" id="ongoing-ext">0</td>
+            <td class="num"><strong id="ongoing-tot">0</strong></td>
+          </tr>
+          <tr data-type="external">
+            <td class="proj-name">Arwade Infrastructure — Vashi</td>
+            <td>Navi Mumbai</td>
+            <td>TÜV Rheinland, EHS Lead Auditor</td>
+            <td>External: Arwade Infrastructure <span class="badge badge-ext">External</span></td>
+            <td class="num">0</td>
+            <td class="num">1</td>
+            <td class="num"><strong>1</strong></td>
+          </tr>
+          <tr data-type="external">
+            <td class="proj-name">Arwade Infrastructure — Bhiwandi</td>
+            <td>Bhiwandi, MMR</td>
+            <td>TÜV Rheinland, EHS Lead Auditor</td>
+            <td>External: Arwade Infrastructure <span class="badge badge-ext">External</span></td>
+            <td class="num">0</td>
+            <td class="num">1</td>
+            <td class="num"><strong>1</strong></td>
+          </tr>
+          <tr data-type="external">
+            <td class="proj-name">Arwade Infrastructure — Turbhe</td>
+            <td>Navi Mumbai</td>
+            <td>TÜV Rheinland, EHS Lead Auditor</td>
+            <td>External: Arwade Infrastructure <span class="badge badge-ext">External</span></td>
+            <td class="num">0</td>
+            <td class="num">1</td>
+            <td class="num"><strong>1</strong></td>
+          </tr>
+          <tr data-type="external">
+            <td class="proj-name">Arwade Infrastructure — CWC Vashi</td>
+            <td>Navi Mumbai</td>
+            <td>TÜV Rheinland, EHS Lead Auditor</td>
+            <td>External: Arwade Infrastructure <span class="badge badge-ext">External</span></td>
+            <td class="num">0</td>
+            <td class="num">1</td>
+            <td class="num"><strong>1</strong></td>
+          </tr>
+          <tr data-type="both">
+            <td class="proj-name">Pare Hydroelectric Plant, 110 MW</td>
+            <td>Arunachal Pradesh</td>
+            <td>Andritz O&amp;M Pvt Ltd, EHS Manager</td>
+            <td>Internal: Site O&amp;M teams; External: HSE Integro and L&amp;T <span class="badge badge-both">Internal &amp; External</span></td>
+            <td class="num">6</td>
+            <td class="num">2</td>
+            <td class="num"><strong>8</strong></td>
+          </tr>
+          <tr data-type="internal">
+            <td class="proj-name">IKEA India — 12-Storey Commercial High-Rise</td>
+            <td>Sector 47, Gurugram</td>
+            <td>JN Lighting India LLP, EHS Manager</td>
+            <td>Internal: Site execution teams and 15+ subcontractors <span class="badge badge-int">Internal</span></td>
+            <td class="num">9</td>
+            <td class="num">0</td>
+            <td class="num"><strong>9</strong></td>
+          </tr>
+          <tr data-type="external">
+            <td class="proj-name">NBCC India Ltd — ₹217 Cr PMAY Housing Project</td>
+            <td>Port Blair</td>
+            <td>Molethu PMC Pvt Ltd, Senior Safety Officer</td>
+            <td>External: Contractor ISACPL, 500+ workforce <span class="badge badge-ext">External</span></td>
+            <td class="num">0</td>
+            <td class="num">6</td>
+            <td class="num"><strong>6</strong></td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="4">Total Audits Conducted as of <span id="foot-date">1 December 2026</span></td>
+            <td class="num" id="foot-internal">15</td>
+            <td class="num" id="foot-external">12</td>
+            <td class="num" id="foot-total">27</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
+
+  <section id="scope">
+    <h2>Project-Wise Audit Scope</h2>
+    <div class="scope-grid">
+      <article class="card hidden" id="card-ongoing" data-type="both">
+        <h3>TÜV Rheinland — Ongoing Client &amp; System Audits</h3>
+        <p class="card-meta" id="card-ongoing-meta">Live Monthly Progression — +2 Internal &amp; +4 External per Month</p>
+        <p>Ongoing third-party external EHS and statutory audits across client construction and industrial sites, alongside internal management system reviews against ISO 45001:2018, BOCW Act, Factories Act, and OSH Code 2020.</p>
+      </article>
+
+      <article class="card" data-type="external">
+        <h3>Arwade Infrastructure — Vashi</h3>
+        <p class="card-meta">Navi Mumbai | TÜV Rheinland | 1 External Audit</p>
+        <p>Third-party EHS and statutory compliance audit against ISO 45001:2018, BOCW Act, Factories Act, and OSH Code 2020, covering HIRA, PTW, LOTO, lifting, work at height, electrical and fire safety, and contractor payroll compliance.</p>
+      </article>
+
+      <article class="card" data-type="external">
+        <h3>Arwade Infrastructure — Bhiwandi</h3>
+        <p class="card-meta">Bhiwandi, MMR | TÜV Rheinland | 1 External Audit</p>
+        <p>Third-party EHS and statutory compliance audit against ISO 45001:2018, BOCW Act, Factories Act, and OSH Code 2020, covering site risk controls, lifting operations, and contractor statutory records.</p>
+      </article>
+
+      <article class="card" data-type="external">
+        <h3>Arwade Infrastructure — Turbhe</h3>
+        <p class="card-meta">Navi Mumbai | TÜV Rheinland | 1 External Audit</p>
+        <p>Third-party EHS and statutory compliance audit against ISO 45001:2018, BOCW Act, Factories Act, and OSH Code 2020, covering operational controls, emergency readiness, and CAPA verification.</p>
+      </article>
+
+      <article class="card" data-type="external">
+        <h3>Arwade Infrastructure — CWC Vashi</h3>
+        <p class="card-meta">Navi Mumbai | TÜV Rheinland | 1 External Audit</p>
+        <p>Third-party EHS and statutory compliance audit against ISO 45001:2018, BOCW Act, Factories Act, and OSH Code 2020, covering work at height, electrical safety, fire protection, and contractor payroll compliance.</p>
+      </article>
+
+      <article class="card" data-type="both">
+        <h3>Pare Hydroelectric Plant, 110 MW</h3>
+        <p class="card-meta">Arunachal Pradesh | Andritz O&amp;M Pvt Ltd | 6 Internal, 2 External Audits</p>
+        <p>Monthly internal O&amp;M audits and external audits involving HSE Integro and L&amp;T against ISO 45001:2018, ANDRITZ HSE standards, CEA Regulations 2023, and NFPA 850, focusing on high-voltage LOTO and PTW, confined spaces including penstocks, spiral cases, and draft tubes, cranes and lifting tackle, and flood and fire emergency readiness.</p>
+      </article>
+
+      <article class="card" data-type="internal">
+        <h3>IKEA India — 12-Storey Commercial High-Rise</h3>
+        <p class="card-meta">Sector 47, Gurugram | JN Lighting India LLP | 9 Internal Audits</p>
+        <p>Monthly internal and subcontractor KPI audits across 15+ subcontractors against ISO 45001:2018, IKEA India HSE standards, NBC Part 4, BOCW Act, Factories Act, and Labour Codes, covering fall arrest, edge and shaft protection, scaffolding and formwork tagging, tower cranes and hoists, multi-tier PTW, and EPFO, ESIC, and BOCW filings.</p>
+      </article>
+
+      <article class="card" data-type="external">
+        <h3>NBCC India Ltd — ₹217 Cr PMAY Housing Project</h3>
+        <p class="card-meta">Port Blair | Molethu PMC Pvt Ltd | 6 External Audits</p>
+        <p>PMC-side external safety audits of contractor ISACPL against the Project HSE Plan, BOCW Act, and NBCC safety norms, covering formwork, scaffolding, excavations, temporary power, HIRA and JSA compliance, third-party lifting equipment certification, and NCR and CAPA closure.</p>
+      </article>
+    </div>
+  </section>
+</div>
+</main>
+
+<nav aria-label="Navigation">
+  <a href="./index.html">CV</a>
+  <a href="#top">Top</a>
+  <a href="#table-sec">Register</a>
+  <a href="#scope">Scope</a>
+  <button type="button" onclick="window.print()">Save PDF</button>
+</nav>
+
+<script>
+(() => {
+  // Exact same counter logic as CV (1 December 2026 baseline)
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const months = Math.max(0, (today.getFullYear() - 2026) * 12 + today.getMonth() - 11);
+
+  const addInternal = months * 2;
+  const addExternal = months * 4;
+  const internal = 15 + addInternal;
+  const external = 12 + addExternal;
+  const audits = internal + external;
+
+  const dateText = today.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  document.getElementById('snap-date').textContent = dateText;
+  document.getElementById('foot-date').textContent = dateText;
+
+  // Populate ongoing row & card automatically when months > 0
+  const ongoingRow = document.getElementById('row-ongoing');
+  const ongoingCard = document.getElementById('card-ongoing');
+  if (months > 0) {
+    ongoingRow.classList.remove('hidden');
+    ongoingCard.classList.remove('hidden');
+    document.getElementById('ongoing-int').textContent = addInternal.toLocaleString('en-US');
+    document.getElementById('ongoing-ext').textContent = addExternal.toLocaleString('en-US');
+    document.getElementById('ongoing-tot').textContent = (addInternal + addExternal).toLocaleString('en-US');
+    document.getElementById('card-ongoing-meta').textContent =
+      `MMR & Pan-India | TÜV Rheinland | ${addInternal} Internal, ${addExternal} External Audits since Jan 2027`;
+    document.getElementById('stat-projects').textContent = '7+';
+  }
+
+  // Update footer totals
+  document.getElementById('foot-internal').textContent = internal.toLocaleString('en-US');
+  document.getElementById('foot-external').textContent = external.toLocaleString('en-US');
+  document.getElementById('foot-total').textContent = audits.toLocaleString('en-US');
+
+  // Animate top KPI counters identically to CV
+  const items = [
+    [document.getElementById('stat-audits'), audits],
+    [document.getElementById('stat-internal'), internal],
+    [document.getElementById('stat-external'), external]
+  ];
+  const show = p => items.forEach(([el, v]) => { el.textContent = Math.floor(v * p).toLocaleString('en-US'); });
+  let frame = 0;
+  const finish = () => { cancelAnimationFrame(frame); show(1); };
+  finish();
+  addEventListener('beforeprint', finish);
+
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const t0 = performance.now();
+    const step = t => {
+      const p = Math.max(0, Math.min((t - t0) / 1200, 1));
+      show(1 - Math.pow(1 - p, 3));
+      if (p < 1) frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+  }
+
+  // Filter buttons
+  const buttons = document.querySelectorAll('.filters button');
+  const rows = document.querySelectorAll('#audit-rows tr');
+  const cards = document.querySelectorAll('.scope-grid .card');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const mode = btn.dataset.filter;
+      const matches = el => {
+        if (el.id === 'row-ongoing' || el.id === 'card-ongoing') {
+          if (months === 0) return false;
+        }
+        const t = el.dataset.type;
+        if (mode === 'all') return true;
+        return t === mode || t === 'both';
+      };
+      rows.forEach(r => r.classList.toggle('hidden', !matches(r)));
+      cards.forEach(c => c.classList.toggle('hidden', !matches(c)));
+    });
+  });
+})();
+</script>
+</body>
+</html>
+
+
+
