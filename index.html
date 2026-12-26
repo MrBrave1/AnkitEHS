@@ -115,6 +115,7 @@ h2::after{content:"";position:absolute;left:0;bottom:-3px;width:64px;height:4px;
 @media print{h2{margin:14px 0 7px}.job{margin-bottom:13px}li{margin:2px 0}.skills p{margin:5px 0}#skills{break-before:page}#skills h2{margin-top:0}}
 @media screen{.log{margin-top:10px}#ach .log a{color:#ffd257;font-weight:700}}
 @media screen and (max-width:420px){nav a[href="#top"]{display:none}}
+.est::after{content:" (est.)"}
 </style>
 </head>
 <body>
@@ -255,8 +256,19 @@ h2::after{content:"";position:absolute;left:0;bottom:-3px;width:64px;height:4px;
 <nav aria-label="Sections"><a href="#top">Top</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#edu">Education</a><a href="#cert">Certs</a><a href="./audits.html">Audits</a><button type="button" onclick="window.print()">Save PDF</button></nav>
 <script>
 (() => {
-  // Recorded totals: change these only when your records change
-  const values = { manhours: 10404043, trainings: 88, drills: 48, audits: 27, internal: 15, external: 12, firstaid: 20 };
+  // Live counters: recorded base at 1 December 2026, projected by date
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const days = Math.max(0, Math.floor((today - new Date(2026, 11, 1)) / 86400000));
+  const weeks = Math.floor(days / 7);
+  const months = Math.max(0, (today.getFullYear() - 2026) * 12 + today.getMonth() - 11);
+  const base = { manhours: 10404043, trainings: 88, drills: 48, audits: 27, internal: 15, external: 12, firstaid: 20 };
+  const growth = { manhours: days * 354, trainings: weeks * 2, drills: months * 2, audits: months * 6, internal: months * 2, external: months * 4, firstaid: months };
+  const values = {};
+  for (const k in base) {
+    values[k] = base[k] + growth[k];
+    if (growth[k]) document.getElementById('stat-' + k).closest('li').classList.add('est');
+  }
   const items = Object.entries(values).map(([k, v]) => [document.getElementById('stat-' + k), v]);
   const show = p => items.forEach(([el, v]) => { el.textContent = Math.floor(v * p).toLocaleString('en-US'); });
   let frame = 0;
