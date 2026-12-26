@@ -116,6 +116,7 @@ h2::after{content:"";position:absolute;left:0;bottom:-3px;width:64px;height:4px;
 @media screen{.log{margin-top:10px}#ach .log a{color:#ffd257;font-weight:700}}
 @media screen and (max-width:420px){nav a[href="#top"]{display:none}}
 .est::after{content:" (est.)"}
+@media screen{nav{flex-wrap:wrap;justify-content:center}}
 </style>
 </head>
 <body>
@@ -125,6 +126,7 @@ h2::after{content:"";position:absolute;left:0;bottom:-3px;width:64px;height:4px;
 <h1>Ankit Verma</h1>
 <p class="role">EHS Lead Auditor | EHS Manager | Construction and Hydropower Safety</p>
 <p>Mumbai, Maharashtra (open to relocation) | <a href="tel:+917976544885">+91-7976544885</a> | <a href="mailto:mechanicalankitv@gmail.com">mechanicalankitv@gmail.com</a> | <a href="https://www.linkedin.com/in/mrbravesays/">linkedin.com/in/mrbravesays</a></p>
+<div id="view-count" class="screen" hidden></div>
 </header>
 <div class="body">
 
@@ -356,15 +358,41 @@ h2::after{content:"";position:absolute;left:0;bottom:-3px;width:64px;height:4px;
 </script>
 <script>
 (() => {
-  const nav = document.querySelector('nav'), line = document.querySelector('#top p:last-of-type');
+  const nav = document.querySelector('nav'), range = document.createRange();
+  const headings = [...document.querySelectorAll('#top h1, #top p, h2, h3')];
+  // hide the floating menu whenever it would sit on top of a heading
   const place = () => {
-    const covers = getComputedStyle(nav).position === 'fixed' && line.getBoundingClientRect().bottom > innerHeight - nav.offsetHeight - 12;
+    const top = innerHeight - nav.offsetHeight - 16;
+    const left = (document.documentElement.clientWidth - nav.offsetWidth) / 2, right = left + nav.offsetWidth;
+    const covers = getComputedStyle(nav).position === 'fixed' && headings.some(el => {
+      range.selectNodeContents(el);
+      const r = range.getBoundingClientRect();
+      return r.height > 0 && r.bottom > top && r.top < innerHeight && r.right > left && r.left < right;
+    });
     nav.classList.toggle('away', covers);
   };
   addEventListener('scroll', place, { passive: true });
   addEventListener('resize', place);
   addEventListener('load', place);
   place();
+})();
+</script>
+<script>
+(() => {
+  const CODE = ''; // put your GoatCounter code between the quotes
+  if (!CODE) return;
+  const site = 'https://' + CODE + '.goatcounter.com';
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://gc.zgo.at/count.js';
+  tag.dataset.goatcounter = site + '/count';
+  document.head.appendChild(tag);
+  const box = document.getElementById('view-count');
+  if (!box || location.hash !== '#views') return;
+  fetch(site + '/counter/' + encodeURIComponent(location.pathname) + '.json')
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(d => { box.textContent = 'CV views: ' + d.count; box.hidden = false; })
+    .catch(() => { box.textContent = 'View count not available yet'; box.hidden = false; });
 })();
 </script>
 </body>
