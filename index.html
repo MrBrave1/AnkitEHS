@@ -113,6 +113,8 @@ h2::after{content:"";position:absolute;left:0;bottom:-3px;width:64px;height:4px;
 @media screen and (max-height:520px){header{padding-top:12px;padding-bottom:10px}header h1{font-size:30px}header .role{font-size:1.05em}header::after{margin-top:10px}nav{padding:4px}nav a,nav button{font-size:12px;padding:5px 9px}}
 @media screen and (max-height:300px){body{padding-bottom:0}nav{position:static;margin:8px}}
 @media print{h2{margin:14px 0 7px}.job{margin-bottom:13px}li{margin:2px 0}.skills p{margin:5px 0}#skills{break-before:page}#skills h2{margin-top:0}}
+@media screen{.log{margin-top:10px}#ach .log a{color:#ffd257;font-weight:700}}
+@media screen and (max-width:420px){nav a[href="#top"]{display:none}}
 </style>
 </head>
 <body>
@@ -142,7 +144,7 @@ h2::after{content:"";position:absolute;left:0;bottom:-3px;width:64px;height:4px;
 <li><b id="stat-drills">48</b>mock drills conducted</li>
 <li><b id="stat-firstaid">20</b>first aid cases treated</li>
 </ul>
-<p class="note">Activity counts are running estimates at <span id="snap-date">1 December 2026</span>, projected from a 1 December 2026 baseline.</p>
+<p class="screen log"><a href="./audits.html">View my project-wise audit log →</a></p>
 </section>
 
 <section id="work">
@@ -250,23 +252,16 @@ h2::after{content:"";position:absolute;left:0;bottom:-3px;width:64px;height:4px;
 </section>
 </div>
 </main>
-<nav aria-label="Sections"><a href="#top">Top</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#edu">Education</a><a href="#cert">Certs</a><button type="button" onclick="window.print()">Save PDF</button></nav>
+<nav aria-label="Sections"><a href="#top">Top</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#edu">Education</a><a href="#cert">Certs</a><a href="./audits.html">Audits</a><button type="button" onclick="window.print()">Save PDF</button></nav>
 <script>
 (() => {
-  const now = new Date();
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const days = Math.max(0, Math.floor((today - new Date(2026, 11, 1)) / 86400000));
-  const weeks = Math.floor(days / 7);
-  const months = Math.max(0, (today.getFullYear() - 2026) * 12 + today.getMonth() - 11);
-  const internal = 15 + months * 2, external = 12 + months * 4;
-  const values = { manhours: 10404043 + days * 354, trainings: 88 + weeks * 2, drills: 48 + months * 2,
-    audits: internal + external, internal, external, firstaid: 20 + months };
+  // Recorded totals: change these only when your records change
+  const values = { manhours: 10404043, trainings: 88, drills: 48, audits: 27, internal: 15, external: 12, firstaid: 20 };
   const items = Object.entries(values).map(([k, v]) => [document.getElementById('stat-' + k), v]);
   const show = p => items.forEach(([el, v]) => { el.textContent = Math.floor(v * p).toLocaleString('en-US'); });
   let frame = 0;
   const finish = () => { cancelAnimationFrame(frame); show(1); };
   finish();
-  document.getElementById('snap-date').textContent = today.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
   addEventListener('beforeprint', finish);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const t0 = performance.now();
